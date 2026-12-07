@@ -1,0 +1,56 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Prevent mod_dir from issuing external trailing-slash 301s (avoids ?slug= leaks on /blogs/<slug>)
+  <IfModule mod_dir.c>
+    DirectorySlash Off
+  </IfModule>
+
+  # Block direct access to config, includes, database, content, and hidden dotfiles
+  RewriteRule ^(config|includes|database|content)(/.*)?$ - [F,L,NC]
+  RewriteRule ^\.git(/.*)?$ - [F,L,NC]
+
+  # Canonicalize direct .html / .php requests using THE_REQUEST to prevent rewrite loops
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+(.+?)/index\.html[\s?] [NC]
+  RewriteRule ^(.+?)/index\.html$ /$1 [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+blogs/index\.php[\s?] [NC]
+  RewriteRule ^blogs/index\.php$ /blogs [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+blog-post\.php\?slug=([a-z0-9-]+)[\s&] [NC]
+  RewriteRule ^blog-post\.php$ /blogs/%1? [R=301,L]
+
+  # Strip trailing slash on non-root public URLs (preserve /admin/ and existing files)
+  RewriteCond %{REQUEST_URI} !^/admin(/|$) [NC]
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Clean blog listing & article routes (takes precedence over legacy blogs/<slug>/ directories)
+  RewriteRule ^blogs/?$ blogs/index.php [L,QSA]
+  RewriteRule ^blogs/([a-z0-9-]+)/?$ blog-post.php?slug=$1 [L,QSA]
+
+  # Internally serve directory index files without trailing-slash redirects
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.php -f
+  RewriteRule ^(.+?)/?$ $1/index.php [L]
+
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ $1/index.html [L]
+</IfModule>
+
+<FilesMatch "\.(sql|md|log|bak|env)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

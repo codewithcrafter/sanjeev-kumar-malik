@@ -1,0 +1,201 @@
+/* ==========================================================================
+   FOOTER & FLOATING CONTACT WIDGET — MIDNIGHT NAVY IDENTITY
+   ========================================================================== */
+
+.site-footer {
+  background-color: #0D1117;
+  color: var(--color-body);
+  padding-top: 4.5rem;
+  padding-bottom: 2.25rem;
+  border-top: 2px solid var(--color-primary);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.15fr 1.15fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(220, 230, 244, 0.12);
+}
+
+.footer-brand-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-heading);
+  margin-bottom: 0.75rem;
+}
+
+.footer-brand-desc {
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--color-body);
+  margin-bottom: 1.25rem;
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-blue);
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: #CBD5E1;
+  transition: color var(--t-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.footer-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: #CBD5E1;
+  transition: color var(--t-fast);
+}
+
+.footer-contact-item:hover {
+  color: var(--color-heading);
+}
+
+.footer-contact-item svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--accent-blue);
+}
+
+.footer-bottom {
+  padding-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-body);
+}
+
+.footer-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-status-pill a {
+  color: var(--accent-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-status-pill a:hover {
+  color: var(--color-heading);
+}
+
+/* Floating Bottom-Right Circular Contact Actions */
+.floating-contact-widget {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: var(--z-fab);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.floating-action-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast);
+}
+
+.floating-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+}
+
+.floating-action-btn:active {
+  transform: scale(0.96);
+}
+
+.floating-action-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.fab-call {
+  background-color: #2563D9;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.fab-call:hover {
+  background-color: #1E54BF;
+}
+
+.fab-whatsapp {
+  background-color: #16A66A;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.fab-whatsapp:hover {
+  background-color: #128E5A;
+}
+
+.fab-whatsapp::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(22, 166, 106, 0.45);
+  pointer-events: none;
+  animation: waRingPulse 2.4s ease-out infinite;
+}
+
+@keyframes waRingPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,107 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — SANJEEV KUMAR MALIK
+   Graphite & Royal Blue Editorial System
+   ========================================================================== */
+
+:root {
+  /* Core Graphite & Royal Blue Palette (Phase 3 Executive Architecture) */
+  --color-bg: #111720;
+  --color-section: #19222E;
+  --color-card: #26384C;
+  --color-card-subtle: #202D3C;
+  --color-primary: #477FC0;
+  --color-heading: #F1F3F6;
+  --color-body: #AAB5C2;
+
+  /* Gradient System (Restrained Executive Depth) */
+  --grad-hero: linear-gradient(115deg, #111720 0%, #19283B 58%, #233F60 100%);
+  --grad-cta: linear-gradient(105deg, #3974B8 0%, #528FD0 100%);
+  --grad-cta-hover: linear-gradient(105deg, #4280C6 0%, #5C99DA 100%);
+  --grad-card: linear-gradient(160deg, #223143 0%, #1C2735 100%);
+  --grad-feature: linear-gradient(145deg, #283C52 0%, #1E2E40 100%);
+  --grad-ambient: radial-gradient(ellipse at 80% 20%, rgba(64, 126, 190, 0.20), transparent 65%);
+
+  /* Semantic Aliases Mapped for Cross-Component Consistency */
+  --primary-blue: var(--color-primary);
+  --deep-royal-blue: #8CAFD2;
+  --midnight-navy: #0B111A;
+  --ice-white: #161F2B;
+  --pure-white: var(--color-card-subtle);
+  --light-blue-bg: rgba(71, 127, 192, 0.14);
+  --border-color: rgba(150, 175, 205, 0.14);
+  --text-primary: var(--color-heading);
+  --text-secondary: var(--color-body);
+  --accent-blue: #8CAFD2;
+
+  /* Mapped Surface & Border Tokens */
+  --bg-page: var(--color-bg);
+  --bg-surface: var(--color-card-subtle);
+  --bg-surface-muted: var(--color-section);
+  --bg-surface-subtle: #151E29;
+  --bg-dark: var(--color-bg);
+  --bg-dark-elevated: var(--color-card);
+
+  --text-muted: var(--color-body);
+  --text-subtle: #8996A6;
+  --text-inverse: var(--color-heading);
+
+  --accent-primary: var(--color-primary);
+  --accent-primary-hover: #3B6EAD;
+  --accent-primary-soft: rgba(71, 127, 192, 0.14);
+  --accent-primary-border: rgba(140, 175, 210, 0.28);
+
+  /* Semantic Status Tokens (Restrained Dark Variants) */
+  --accent-emerald: #34D399;
+  --accent-emerald-bright: #10B981;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.12);
+  --accent-emerald-border: rgba(52, 211, 153, 0.30);
+
+  --accent-rose: #F87171;
+  --accent-rose-soft: rgba(248, 113, 113, 0.12);
+  --accent-rose-border: rgba(248, 113, 113, 0.30);
+
+  --border-light: rgba(150, 175, 205, 0.12);
+  --border-medium: rgba(150, 175, 205, 0.24);
+  --border-focus: var(--color-primary);
+
+  /* Elevation Shadows (Clean Dark Depth, Zero Neon Glow) */
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 4px 14px -2px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 22px 44px -12px rgba(0, 0, 0, 0.52);
+  --shadow-primary: 0 4px 14px -2px rgba(0, 0, 0, 0.38);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --container-narrow: 880px;
+  --header-top-h: 38px;
+  --header-nav-h: 72px;
+  --header-total-h: 110px;
+  --section-py: 4.75rem;
+  --section-py-sm: 3.25rem;
+
+  /* Consistent Border Radius Scale */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 150ms var(--ease-out);
+  --t-base: 240ms var(--ease-out);
+
+  /* Z-index Scale */
+  --z-drawer: 890;
+  --z-header: 900;
+  --z-dropdown: 950;
+  --z-fab: 960;
+  --z-modal: 1000;
+  --z-toast: 1100;
+}

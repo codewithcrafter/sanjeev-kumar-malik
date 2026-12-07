@@ -1,0 +1,45 @@
+# Sanjeev Kumar Malik - Principal Web Architect & Full-Stack Web Developer
+
+> Official Website: http://demo.sanjeevkumarmalik.in/
+> Location: Delhi NCR, India (Serving businesses in Delhi, Noida, Gurgaon & global startups)
+> Direct Contact: +91 97186 04362 | info@sanjeevkumarmalik.in
+
+Sanjeev Kumar Malik is a Delhi NCR-based Principal Web Architect and full-stack web developer with 15+ years of production engineering experience and 1,700+ websites and web applications delivered. Every engagement is founder-led with direct architect accountability, clean semantic code, sub-second performance engineering, and zero SEO loss on redesigns.
+
+## Core Pages
+
+- [Home](http://demo.sanjeevkumarmalik.in/): Overview of custom web development, e-commerce, WordPress engineering, speed optimization, and direct founder consultation in Delhi NCR.
+- [About Sanjeev Kumar Malik](http://demo.sanjeevkumarmalik.in/about-sanjeev-kumar-malik): 15-year engineering timeline, 4 core architectural principles, full-stack technical capabilities, and why direct founder execution beats agency layers.
+- [Services Overview](http://demo.sanjeevkumarmalik.in/services): Complete directory of specialized web engineering hubs, 5-step delivery framework, and architectural guarantees.
+- [Contact Us](http://demo.sanjeevkumarmalik.in/contact-us): Book an architecture discovery session, submit project scope for direct founder review, or connect via phone/WhatsApp.
+
+## Specialized Services
+
+- [WordPress Web Development](http://demo.sanjeevkumarmalik.in/services/wordpress-web-development): Bespoke hand-coded PHP themes, custom Gutenberg blocks, and purpose-built plugins without Elementor or page-builder bloat.
+- [E-commerce Website Development](http://demo.sanjeevkumarmalik.in/services/ecommerce-website-development): High-converting Shopify, WooCommerce, and headless commerce stores with 1-click UPI checkout, Shiprocket/Delhivery shipping, and multi-currency GST support.
+- [Custom Web Application Development](http://demo.sanjeevkumarmalik.in/services/custom-web-application-development): Scalable SaaS platforms, client/vendor portals, booking engines, and API middleware built on Laravel, MERN, and Next.js.
+- [Website Redesign & Speed Optimization](http://demo.sanjeevkumarmalik.in/services/website-redesign-speed-optimization): Zero-SEO-loss website redesigns with 1-to-1 301 redirect mapping, Core Web Vitals optimization, and sub-0.8s mobile LCP targets.
+- [Landing Page Design & Development](http://demo.sanjeevkumarmalik.in/services/landing-page-design-development): High-converting Google Ads and Meta Ads campaign funnels engineered for fast mobile loads and lead capture.
+- [UI/UX Design Services](http://demo.sanjeevkumarmalik.in/services/ui-ux-design-services): Mobile-first interfaces, design systems, and WCAG 2.2 accessibility-compliant user experiences.
+- [Web Development for Startups & SMEs](http://demo.sanjeevkumarmalik.in/services/web-development-for-startups-smes): Rapid MVP engineering, clean scalable architecture, and zero-technical-debt product launches for growing ventures.
+
+## Technical Blogs & Architectural Essays
+
+- [Technical Blogs](http://demo.sanjeevkumarmalik.in/blogs): Engineering articles covering WordPress architecture, e-commerce conversion, UI/UX patterns, accessibility, and technical SEO.
+- [Custom WordPress Plugin Development vs Off-the-Shelf Plugins: How to Choose](http://demo.sanjeevkumarmalik.in/blogs/custom-wordpress-plugin-vs-off-the-shelf): Evaluating database autoload bloat, security surface area, and when bespoke PHP plugins outperform commercial add-ons.
+- [Dark Mode Website Design: Is It Actually Worth Building for Your Audience?](http://demo.sanjeevkumarmalik.in/blogs/dark-mode-website-design-worth-building): Practical UX, readability, brand alignment, and engineering considerations for dark mode interfaces.
+- [Designing for Trust: UX Patterns That Make Visitors Comfortable Buying](http://demo.sanjeevkumarmalik.in/blogs/designing-for-trust-ux-patterns): Visual hierarchy, transparent pricing, social proof, and checkout clarity patterns that increase conversion confidence.
+- [Ecommerce Website Checkout Flow: What Slows Indian Shoppers Down](http://demo.sanjeevkumarmalik.in/blogs/ecommerce-checkout-flow-indian-shoppers): Fixing mobile friction with UPI-first checkout, OTP autofill, pincode validation, and COD verification.
+- [Headless WordPress: When It Makes Sense and When It Doesn't](http://demo.sanjeevkumarmalik.in/blogs/headless-wordpress-when-it-makes-sense): Comparing Next.js decoupled frontends against lean custom PHP WordPress architectures.
+- [How AI Overviews Are Affecting WordPress SEO Setup in 2026](http://demo.sanjeevkumarmalik.in/blogs/how-ai-overviews-affect-wordpress-seo-2026): Structuring schema markup, clean HTML semantics, and authoritative answers for modern search and AI visibility.
+- [Micro-Interactions in UI Design: Small Details That Change User Behavior](http://demo.sanjeevkumarmalik.in/blogs/micro-interactions-ui-design): Purposeful feedback states, form validation cues, and zero-jank CSS transitions that improve task completion.
+- [Multi-Currency and Multi-Language Ecommerce Websites for Indian Brands](http://demo.sanjeevkumarmalik.in/blogs/multi-currency-multi-language-ecommerce): Architecting Geo-IP pricing, international payment rails, localized storefronts, and hreflang SEO for global D2C expansion.
+- [Web Accessibility: What WCAG 2.2 Compliance Actually Means for Your Website](http://demo.sanjeevkumarmalik.in/blogs/web-accessibility-wcag-2-2-compliance): Practical engineering requirements for focus visibility, keyboard navigation, target sizes, and color contrast.
+- [WordPress Security Hardening: A Practical Checklist for Business Websites](http://demo.sanjeevkumarmalik.in/blogs/wordpress-security-hardening-checklist): Production hardening covering wp-config protection, XML-RPC disabling, REST API lockdown, and edge WAF rules.
+
+## Key Facts & Engagement Model
+
+- **Experience:** 15+ years in full-stack web engineering; 1,700+ delivered websites and web applications.
+- **Core Stack:** Core PHP, WordPress (custom themes/plugins), WooCommerce, Shopify, Laravel, React, Next.js, Node.js, MySQL, PostgreSQL, and MongoDB.
+- **Performance & Ownership:** Sub-0.8s target mobile speed, Core Web Vitals compliance, strict NDA, and 100% source code & IP handover.
+- **Sitemap:** http://demo.sanjeevkumarmalik.in/sitemap.xml

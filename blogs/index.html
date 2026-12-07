@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Web Engineering Blogs &amp; Insights — Sanjeev Kumar Malik</title>
+  <meta name="description" content="In-depth technical guides, WordPress engineering, UI/UX design patterns, Core Web Vitals, and e-commerce optimization authored for founders and technical teams.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Technical Web Engineering Blogs &amp; Insights — Sanjeev Kumar Malik">
+  <meta property="og:description" content="Read 10 actionable engineering essays on WordPress, Next.js, Core Web Vitals, and E-commerce conversion flows.">
+  <meta property="og:image" content="/assets/images/Web-Development.webp">
+  <link rel="canonical" href="http://demo.sanjeevkumarmalik.in/blogs">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230866E8'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+
+  <!-- Design System Stylesheets -->
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/editorial.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": "http://demo.sanjeevkumarmalik.in/blogs#blog",
+      "url": "http://demo.sanjeevkumarmalik.in/blogs",
+      "name": "Technical Web Engineering Blogs & Insights — Sanjeev Kumar Malik",
+      "description": "In-depth technical guides, WordPress engineering, UI/UX design patterns, Core Web Vitals, and e-commerce optimization authored for founders and technical teams.",
+      "publisher": {
+        "@type": "Person",
+        "@id": "http://demo.sanjeevkumarmalik.in/#person",
+        "name": "Sanjeev Kumar Malik",
+        "url": "http://demo.sanjeevkumarmalik.in"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "http://demo.sanjeevkumarmalik.in/blogs#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://demo.sanjeevkumarmalik.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Technical Blogs",
+          "item": "http://demo.sanjeevkumarmalik.in/blogs"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="editorial-page">
+
+<header class="site-header" id="siteHeader">
+    <!-- Tier 1: Top Utility & Direct Contact Strip -->
+    <div class="header-top-bar">
+    <div class="header-top-container">
+      <div class="top-bar-center">
+        <a href="tel:+919718604362" class="top-contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+91 97186 04362</span>
+        </a>
+        <span class="top-bar-sep" aria-hidden="true">•</span>
+        <a href="mailto:info@sanjeevkumarmalik.in" class="top-contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>info@sanjeevkumarmalik.in</span>
+        </a>
+        <span class="top-bar-sep" aria-hidden="true">•</span>
+        <a href="https://wa.me/919718604362?text=Hello%20Sanjeev,%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" class="top-whatsapp-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.08c-.24.68-1.41 1.3-1.96 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.24.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.38-.45.51-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.16 1.03 2.14 1.35 2.44 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.41-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.08.13.08.74-.16 1.42z"/></svg>
+          <span>WhatsApp Direct</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+    <!-- Tier 2: Main Edge-to-Edge Navigation Bar -->
+    <nav class="navbar-main" id="navbar" aria-label="Main Navigation">
+      <div class="navbar-container">
+        <a href="/" class="nav-brand" aria-label="Sanjeev Kumar Malik Homepage">
+          <div class="brand-monogram">
+            <span>S</span>
+            <span class="brand-monogram-dot" aria-hidden="true"></span>
+          </div>
+          <div class="brand-text-group">
+            <span class="brand-name">sanjeevkumarmalik</span>
+            <span class="brand-role">Principal Web Architect</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="/" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item nav-dropdown" id="servicesDropdown">
+            <a href="/services" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+              <span>Services</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+            <div class="nav-mega-menu" role="menu">
+              <a href="/services/ecommerce-website-development" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                </div>
+                <div>
+                  <span class="mega-title">E-commerce Website Development</span>
+                  <span class="mega-desc">Shopify &amp; WooCommerce high-converting checkouts</span>
+                </div>
+              </a>
+              <a href="/services/landing-page-design-development" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <div>
+                  <span class="mega-title">Landing Page Design &amp; Development</span>
+                  <span class="mega-desc">Single-purpose funnels for Google &amp; Meta ads</span>
+                </div>
+              </a>
+              <a href="/services/ui-ux-design-services" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                </div>
+                <div>
+                  <span class="mega-title">UI/UX Design Services</span>
+                  <span class="mega-desc">Accessible, trust-building micro-interactions</span>
+                </div>
+              </a>
+              <a href="/services/web-development-for-startups-smes" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+                </div>
+                <div>
+                  <span class="mega-title">Web Development for Startups &amp; SMEs</span>
+                  <span class="mega-desc">Scalable MVPs with zero technical debt</span>
+                </div>
+              </a>
+              <a href="/services/custom-web-application-development" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div>
+                  <span class="mega-title">Custom Web Application Development</span>
+                  <span class="mega-desc">Full-stack React, Next.js, PHP &amp; Laravel</span>
+                </div>
+              </a>
+              <a href="/services/website-redesign-speed-optimization" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div>
+                  <span class="mega-title">Website Redesign &amp; Speed Optimization</span>
+                  <span class="mega-desc">100% SEO equity preservation &amp; sub-0.8s load</span>
+                </div>
+              </a>
+              <a href="/services/wordpress-web-development" class="mega-item mega-item--wide" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <div>
+                  <span class="mega-title">WordPress Development Services</span>
+                  <span class="mega-desc">Custom themes &amp; plugins from scratch without template bloat</span>
+                </div>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="/about-sanjeev-kumar-malik" class="nav-link">About Sanjeev Kumar Malik</a></li>
+          <li class="nav-item"><a href="/blogs" class="nav-link active">Blogs</a></li>
+          <li class="nav-item"><a href="/contact-us" class="nav-link">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="tel:+919718604362" class="nav-call-badge" title="Call Sanjeev directly">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>+91 97186 04362</span>
+          </a>
+
+          <a href="/contact-us" class="nav-cta open-booking-modal" id="navBookCta">
+            <span class="live-radar-dot" aria-hidden="true"></span>
+            <span>Book Founder Session →</span>
+          </a>
+
+          <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <a href="/" class="nav-link">Home</a>
+    <div class="mobile-services-accordion" id="mobileServicesAccordion">
+      <button type="button" class="mobile-services-toggle" id="mobileServicesToggle" aria-expanded="false">
+        <span class="toggle-label-group">
+          <span>Services</span>
+          <span class="toggle-badge">7 Hubs</span>
+        </span>
+        <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <div class="mobile-services-dropdown-list" id="mobileServicesList">
+        <a href="/services" class="mobile-service-item">
+          <span class="item-text"><strong>All 7 Services Hub</strong><small>Overview &amp; Engineering Framework</small></span>
+        </a>
+        <a href="/services/wordpress-web-development" class="mobile-service-item">
+          <span class="item-text"><strong>WordPress Web Development</strong><small>Gutenberg &amp; Custom Headless Stacks</small></span>
+        </a>
+        <a href="/services/ecommerce-website-development" class="mobile-service-item">
+          <span class="item-text"><strong>E-commerce Website Development</strong><small>Shopify, WooCommerce &amp; Razorpay</small></span>
+        </a>
+        <a href="/services/custom-web-application-development" class="mobile-service-item">
+          <span class="item-text"><strong>Custom Web Applications</strong><small>Full-Stack React, Node.js &amp; Next.js</small></span>
+        </a>
+        <a href="/services/website-redesign-speed-optimization" class="mobile-service-item">
+          <span class="item-text"><strong>Website Redesign &amp; Speed</strong><small>Core Web Vitals &amp; Sub-0.8s Loading</small></span>
+        </a>
+        <a href="/services/landing-page-design-development" class="mobile-service-item">
+          <span class="item-text"><strong>Landing Page Design &amp; Dev</strong><small>High-Converting Paid Traffic Funnels</small></span>
+        </a>
+        <a href="/services/ui-ux-design-services" class="mobile-service-item">
+          <span class="item-text"><strong>UI/UX Design Services</strong><small>Figma to Scalable Clean Code</small></span>
+        </a>
+        <a href="/services/web-development-for-startups-smes" class="mobile-service-item">
+          <span class="item-text"><strong>Startups &amp; SMEs Development</strong><small>Rapid MVPs &amp; Fractional CTO Guidance</small></span>
+        </a>
+      </div>
+    </div>
+    <a href="/about-sanjeev-kumar-malik" class="nav-link">About Sanjeev Kumar Malik</a>
+    <a href="/blogs" class="nav-link active">Technical Blogs</a>
+    <a href="/contact-us" class="nav-link">Contact Us</a>
+    <a href="/contact-us" class="btn-primary open-booking-modal" style="width: 100%; margin-top: 0.5rem;">Book Founder Session →</a>
+  </div>
+
+  
+<main id="mainContent">
+
+    <!-- Header Section -->
+    <section class="page-header-section">
+      <div class="container">
+        <div class="breadcrumb-nav">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Technical Blogs</span>
+        </div>
+        <div class="section-eyebrow">Insights &amp; Engineering Standards</div>
+        <h1 class="section-title">
+          Engineering Blogs &amp; <span class="accent-highlight">Architectural Essays</span>
+        </h1>
+        <p class="section-description" style="max-width: 780px; margin: 0 auto;">
+          Practical, battle-tested perspectives on WordPress development, headless architecture, UI/UX conversions, and technical SEO written for founders and engineers.
+        </p>
+      </div>
+    </section>
+
+    <!-- Blog Directory Grid with Filter Tabs -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        
+        <!-- Dynamic Filter Tabs -->
+                <div class="blogs-filter-strip">
+          <button class="filter-btn active" data-category="all">All Articles (10)</button>
+          <button class="filter-btn" data-category="wordpress">WordPress (4)</button>
+          <button class="filter-btn" data-category="uiux">UI/UX &amp; Design (4)</button>
+          <button class="filter-btn" data-category="ecommerce">E-commerce (0)</button>
+                      <button class="filter-btn" data-category="webapps">Web Apps &amp; Tech (2)</button>
+                  </div>
+<div class="blogs-grid">
+          
+                                                  <article class="blog-card" data-category="wordpress">
+                <div class="blog-image-box">
+                  <a href="/blogs/wordpress-security-hardening-checklist" class="blog-image-link" aria-label="Read WordPress Security Hardening: A Practical Checklist for Business Websites">
+                    <img src="/assets/images/Custom-Web-Application-Development.webp" alt="WordPress Security Hardening: A Practical Checklist for Business Websites" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">WordPress Engineering</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/wordpress-security-hardening-checklist">WordPress Security Hardening: A Practical Checklist for Business Websites</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  Hardening wp-config, XML-RPC disabling, database prefix obfuscation, REST API authentication, and edge firewall rule sets that stop automated brute force attacks.                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>8 min read</span>
+                </div>
+              </article>
+                                        <article class="blog-card" data-category="uiux">
+                <div class="blog-image-box">
+                  <a href="/blogs/web-accessibility-wcag-2-2-compliance" class="blog-image-link" aria-label="Read Web Accessibility: What WCAG 2.2 Compliance Actually Means for Your Website">
+                    <img src="/assets/images/Website-Redesign-Services.webp" alt="Web Accessibility: What WCAG 2.2 Compliance Actually Means for Your Website" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">UI/UX Design</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/web-accessibility-wcag-2-2-compliance">Web Accessibility: What WCAG 2.2 Compliance Actually Means for Your Website</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  A straightforward breakdown of focus appearances, target size thresholds, dragging movements, and why legal accessibility compliance is simply good business.                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>7 min read</span>
+                </div>
+              </article>
+                                        <article class="blog-card" data-category="webapps">
+                <div class="blog-image-box">
+                  <a href="/blogs/multi-currency-multi-language-ecommerce" class="blog-image-link" aria-label="Read Multi-Currency and Multi-Language Ecommerce Websites for Indian Brands">
+                    <img src="/assets/images/Ecommerce-Website-Development.webp" alt="Multi-Currency and Multi-Language Ecommerce Websites for Indian Brands" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">E-commerce</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/multi-currency-multi-language-ecommerce">Multi-Currency and Multi-Language Ecommerce Websites for Indian Brands</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  Architecting geo-IP pricing tables, duty calculation APIs, Stripe foreign exchange flows, and multilingual URL hreflang tags for global retail expansion.                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>9 min read</span>
+                </div>
+              </article>
+                                        <article class="blog-card" data-category="uiux">
+                <div class="blog-image-box">
+                  <a href="/blogs/micro-interactions-ui-design" class="blog-image-link" aria-label="Read Micro-Interactions in UI Design: Small Details That Change User Behavior">
+                    <img src="/assets/images/Web-Development.webp" alt="Micro-Interactions in UI Design: Small Details That Change User Behavior" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">UI/UX Design</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/micro-interactions-ui-design">Micro-Interactions in UI Design: Small Details That Change User Behavior</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  From magnetic button physics to tactile input validations: exploring how 60fps micro-animations guide user intent and dramatically decrease bounce rates.                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>5 min read</span>
+                </div>
+              </article>
+                                        <article class="blog-card" data-category="wordpress">
+                <div class="blog-image-box">
+                  <a href="/blogs/how-ai-overviews-affect-wordpress-seo-2026" class="blog-image-link" aria-label="Read How AI Overviews Are Affecting WordPress SEO Setup in 2026">
+                    <img src="/assets/images/WordPress-Web-Development-1.webp" alt="How AI Overviews Are Affecting WordPress SEO Setup in 2026" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">WordPress &amp; SEO</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/how-ai-overviews-affect-wordpress-seo-2026">How AI Overviews Are Affecting WordPress SEO Setup in 2026</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  Structured JSON-LD entity graph schemas, direct question-and-answer semantic formatting, and the DOM cleanliness required for Google Gemini indexing.                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>9 min read</span>
+                </div>
+              </article>
+                                        <article class="blog-card" data-category="wordpress">
+                <div class="blog-image-box">
+                  <a href="/blogs/headless-wordpress-when-it-makes-sense" class="blog-image-link" aria-label="Read Headless WordPress: When It Makes Sense and When It Doesn&#039;t">
+                    <img src="/assets/images/Web-Development.webp" alt="Headless WordPress: When It Makes Sense and When It Doesn&#039;t" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">WordPress Engineering</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/headless-wordpress-when-it-makes-sense">Headless WordPress: When It Makes Sense and When It Doesn&#039;t</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  Evaluating Next.js App Router frontends decoupled from WP REST/GraphQL APIs versus high-performance custom PHP themes: when is the added complexity worth it?                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>11 min read</span>
+                </div>
+              </article>
+                                        <article class="blog-card" data-category="webapps">
+                <div class="blog-image-box">
+                  <a href="/blogs/ecommerce-checkout-flow-indian-shoppers" class="blog-image-link" aria-label="Read Ecommerce Website Checkout Flow: What Slows Indian Shoppers Down">
+                    <img src="/assets/images/Ecommerce-Website-Development.webp" alt="Ecommerce Website Checkout Flow: What Slows Indian Shoppers Down" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">E-commerce</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/ecommerce-checkout-flow-indian-shoppers">Ecommerce Website Checkout Flow: What Slows Indian Shoppers Down</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  Solving mandatory signup friction, UPI QR latency, autofill mismatches, and OTP verification drop-offs to lift Indian direct-to-consumer store conversions.                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>7 min read</span>
+                </div>
+              </article>
+                                        <article class="blog-card" data-category="uiux">
+                <div class="blog-image-box">
+                  <a href="/blogs/designing-for-trust-ux-patterns" class="blog-image-link" aria-label="Read Designing for Trust: UX Patterns That Make Visitors Comfortable Buying">
+                    <img src="/assets/images/Custom-Web-Application-Development.webp" alt="Designing for Trust: UX Patterns That Make Visitors Comfortable Buying" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">UI/UX Design</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/designing-for-trust-ux-patterns">Designing for Trust: UX Patterns That Make Visitors Comfortable Buying</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  How subtle security badges, transparent pricing typography, founder accessibility signals, and friction-free forms directly reduce Indian shopper hesitation.                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>8 min read</span>
+                </div>
+              </article>
+                                        <article class="blog-card" data-category="uiux">
+                <div class="blog-image-box">
+                  <a href="/blogs/dark-mode-website-design-worth-building" class="blog-image-link" aria-label="Read Dark Mode Website Design: Is It Actually Worth Building for Your Audience?">
+                    <img src="/assets/images/Landing-Page-Design.webp" alt="Dark Mode Website Design: Is It Actually Worth Building for Your Audience?" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">UI/UX Design</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/dark-mode-website-design-worth-building">Dark Mode Website Design: Is It Actually Worth Building for Your Audience?</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  Analyzing user engagement telemetry, battery savings claims, contrast compliance, and when light-first luminous aesthetics actually convert higher for B2B brands.                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>6 min read</span>
+                </div>
+              </article>
+                                        <article class="blog-card" data-category="wordpress">
+                <div class="blog-image-box">
+                  <a href="/blogs/custom-wordpress-plugin-vs-off-the-shelf" class="blog-image-link" aria-label="Read Custom WordPress Plugin Development vs Off-the-Shelf Plugins: How to Choose">
+                    <img src="/assets/images/WordPress-Web-Development-1.webp" alt="Custom WordPress Plugin Development vs Off-the-Shelf Plugins: How to Choose" class="blog-image" loading="lazy" >
+                  </a>
+                </div>
+                <span class="blog-category-tag">WordPress Engineering</span>
+                <h2 class="blog-card-title">
+                  <a href="/blogs/custom-wordpress-plugin-vs-off-the-shelf">Custom WordPress Plugin Development vs Off-the-Shelf Plugins: How to Choose</a>
+                </h2>
+                <p class="blog-card-excerpt">
+                  Why running 45 third-party plugins guarantees fatal database bloat, and how writing lightweight bespoke PHP plugins ensures security and instant sub-second TTFB.                </p>
+                <div class="blog-card-meta">
+                  <span>Nov 2026</span>
+                  <span>•</span>
+                  <span>10 min read</span>
+                </div>
+              </article>
+                              </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="section" style="padding-bottom: 3.5rem;">
+      <div class="container">
+        <div class="contact-hero-banner">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 0.5rem;">Have a Complex Project?</div>
+            <h2 style="font-size: 2.25rem; margin-bottom: 0.5rem;">Turn These Technical Insights Into Your Own Platform</h2>
+            <p style="color: var(--text-secondary); max-width: 650px;">
+              Direct founder architecture and milestone-driven execution for ambitious Delhi NCR businesses and global startups.
+            </p>
+          </div>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="/contact-us" class="btn-primary">Book Founder Session →</a>
+            <a href="/about-sanjeev-kumar-malik" class="btn-secondary">Meet Sanjeev Kumar Malik</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+  </main>
+
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h3 class="footer-brand-title">Sanjeev Kumar Malik</h3>
+          <p class="footer-brand-desc">
+            Principal Web Development Architect &amp; Consultant helping businesses build powerful websites through Custom Development, E-commerce, and Modern Web Technologies across Delhi NCR.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/about-sanjeev-kumar-malik">About Sanjeev Kumar Malik</a></li>
+            <li><a href="/blogs">Technical Blogs</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Services Directory</h4>
+          <ul class="footer-links">
+            <li><a href="/services/wordpress-web-development">WordPress Development</a></li>
+            <li><a href="/services/ecommerce-website-development">E-commerce Development</a></li>
+            <li><a href="/services/custom-web-application-development">Custom Web Applications</a></li>
+            <li><a href="/services/website-redesign-speed-optimization">Website Redesign &amp; Speed</a></li>
+            <li><a href="/services/landing-page-design-development">Landing Page Design</a></li>
+            <li><a href="/services/ui-ux-design-services">UI/UX Design Services</a></li>
+            <li><a href="/services/web-development-for-startups-smes">Startups &amp; SMEs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Direct Contact</h4>
+          <div class="footer-contact-list">
+            <a href="mailto:info@sanjeevkumarmalik.in" class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>info@sanjeevkumarmalik.in</span>
+            </a>
+            <a href="tel:+919718604362" class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>+91 97186 04362</span>
+            </a>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Delhi NCR, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="currentYear">2026</span> Sanjeev Kumar Malik. All Rights Reserved.</div>
+        <div class="footer-status-pill">
+          <span class="live-radar-dot" style="width: 7px; height: 7px;" aria-hidden="true"></span>
+          <span>Designed by <a href="https://buzzspiremedia.com/" target="_blank" rel="noopener noreferrer">Buzzspire Media Pvt. Ltd.</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

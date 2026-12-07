@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-commerce Website Development Delhi — Shopify, WooCommerce &amp; Custom Stores | Sanjeev Kumar Malik</title>
+  <meta name="description"
+    content="High-conversion E-commerce website development in Delhi NCR by Sanjeev Kumar Malik. Shopify, WooCommerce, and bespoke stores engineered for speed, UPI/Razorpay integration, multi-currency, and checkout friction reduction.">
+  <link rel="canonical" href="http://demo.sanjeevkumarmalik.in/services/ecommerce-website-development">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230866E8'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+
+  <!-- Design System Stylesheets -->
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/editorial.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "http://demo.sanjeevkumarmalik.in/services/ecommerce-website-development#service",
+      "name": "E-Commerce Website Development Company in Delhi",
+      "serviceType": "E-Commerce Website Development Company in Delhi",
+      "description": "High-conversion E-commerce website development in Delhi NCR by Sanjeev Kumar Malik. Shopify, WooCommerce, and bespoke stores engineered for speed, UPI/Razorpay integration, multi-currency, and checkout friction reduction.",
+      "url": "http://demo.sanjeevkumarmalik.in/services/ecommerce-website-development",
+      "provider": {
+        "@type": "Person",
+        "@id": "http://demo.sanjeevkumarmalik.in/#person",
+        "name": "Sanjeev Kumar Malik",
+        "url": "http://demo.sanjeevkumarmalik.in/about-sanjeev-kumar-malik",
+        "telephone": "+919718604362",
+        "email": "info@sanjeevkumarmalik.in"
+      },
+      "areaServed": {
+        "@type": "State",
+        "name": "Delhi NCR, India"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "http://demo.sanjeevkumarmalik.in/services/ecommerce-website-development#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://demo.sanjeevkumarmalik.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "http://demo.sanjeevkumarmalik.in/#servicesOverview"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "E-Commerce Website Development Company in Delhi",
+          "item": "http://demo.sanjeevkumarmalik.in/services/ecommerce-website-development"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "http://demo.sanjeevkumarmalik.in/services/ecommerce-website-development#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I choose Shopify or WooCommerce for my e-commerce business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your business model: choose Shopify if you want a reliable hosted solution where you never have to manage servers, security patches, or checkout scaling yourself, and are comfortable paying monthly fees. Choose WooCommerce if you want 100% data ownership, zero platform transaction percentages, complete control over customer data, and deep custom business logic or Indian payment flow overrides."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you fix high mobile cart abandonment for Indian shoppers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We eliminate the top four reasons Indian shoppers drop off: 1) we remove mandatory password creation, allowing pure 10-digit mobile number guest checkout; 2) we auto-fill City and State the moment 6 digits of Pincode are entered; 3) we implement deep UPI Intent (PhonePe/GPay app-switching) instead of showing static desktop QR codes; and 4) we integrate WebOTP autofill so SMS verification takes zero manual typing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can your stores handle sudden flash sales or high festival traffic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. For WooCommerce stores, we configure Redis in-memory object caching, OPcache PHP acceleration, and high-concurrency database connection pooling. Static assets are served via Cloudflare global edge network. For Shopify, custom Liquid themes are architected to operate well within Shopify’s API rate limits, ensuring sub-second performance even during Diwali or Black Friday traffic surges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you handle Indian GST invoice generation and HSN compliance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We configure automated GST calculation (CGST + SGST for intra-state, IGST for inter-state) based on customer delivery pincodes. For B2B clients, we include an optional B2B GSTIN field at checkout that validates the corporate GST number in real time and automatically prints a compliant GST tax invoice with HSN codes upon purchase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you integrate our existing warehouse ERP or physical retail POS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We have built custom bi-directional webhooks and API sync pipelines connecting online store inventory with SAP, Zoho Inventory, Busy, Tally, and custom ERP systems. When an item is purchased in an offline retail store, stock counts update online within seconds, preventing accidental overselling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is your typical build timeline for a custom e-commerce store?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A full custom storefront—including bespoke design, payment gateway integration, shipping automation, catalog import, and mobile testing—typically takes 3 to 5 weeks. We provide clear milestone reviews at every stage so your team can upload products while engineering is underway."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+
+<body class="editorial-page">
+
+  <header class="site-header" id="siteHeader">
+    <!-- Tier 1: Top Utility & Direct Contact Strip -->
+    <div class="header-top-bar">
+    <div class="header-top-container">
+      <div class="top-bar-center">
+        <a href="tel:+919718604362" class="top-contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+91 97186 04362</span>
+        </a>
+        <span class="top-bar-sep" aria-hidden="true">•</span>
+        <a href="mailto:info@sanjeevkumarmalik.in" class="top-contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>info@sanjeevkumarmalik.in</span>
+        </a>
+        <span class="top-bar-sep" aria-hidden="true">•</span>
+        <a href="https://wa.me/919718604362?text=Hello%20Sanjeev,%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" class="top-whatsapp-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.08c-.24.68-1.41 1.3-1.96 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.24.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.38-.45.51-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.16 1.03 2.14 1.35 2.44 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.41-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.08.13.08.74-.16 1.42z"/></svg>
+          <span>WhatsApp Direct</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+    <!-- Tier 2: Main Edge-to-Edge Navigation Bar -->
+    <nav class="navbar-main" id="navbar" aria-label="Main Navigation">
+      <div class="navbar-container">
+        <a href="/" class="nav-brand" aria-label="Sanjeev Kumar Malik Homepage">
+          <div class="brand-monogram">
+            <span>S</span>
+            <span class="brand-monogram-dot" aria-hidden="true"></span>
+          </div>
+          <div class="brand-text-group">
+            <span class="brand-name">sanjeevkumarmalik</span>
+            <span class="brand-role">Principal Web Architect</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="/" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item nav-dropdown" id="servicesDropdown">
+            <a href="/services" class="nav-link dropdown-toggle active" aria-haspopup="true" aria-expanded="false">
+              <span>Services</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+            <div class="nav-mega-menu" role="menu">
+              <a href="/services/ecommerce-website-development" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="8" cy="21" r="1" />
+                    <circle cx="19" cy="21" r="1" />
+                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="mega-title">E-commerce Website Development</span>
+                  <span class="mega-desc">Shopify &amp; WooCommerce high-converting checkouts</span>
+                </div>
+              </a>
+              <a href="/services/landing-page-design-development" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="mega-title">Landing Page Design &amp; Development</span>
+                  <span class="mega-desc">Single-purpose funnels for Google &amp; Meta ads</span>
+                </div>
+              </a>
+              <a href="/services/ui-ux-design-services" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                    <path d="M2 2l7.586 7.586" />
+                    <circle cx="11" cy="11" r="2" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="mega-title">UI/UX Design Services</span>
+                  <span class="mega-desc">Accessible, trust-building micro-interactions</span>
+                </div>
+              </a>
+              <a href="/services/web-development-for-startups-smes" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                    <path
+                      d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="mega-title">Web Development for Startups &amp; SMEs</span>
+                  <span class="mega-desc">Scalable MVPs with zero technical debt</span>
+                </div>
+              </a>
+              <a href="/services/custom-web-application-development" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="mega-title">Custom Web Application Development</span>
+                  <span class="mega-desc">Full-stack React, Next.js, PHP &amp; Laravel</span>
+                </div>
+              </a>
+              <a href="/services/website-redesign-speed-optimization" class="mega-item" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="mega-title">Website Redesign &amp; Speed Optimization</span>
+                  <span class="mega-desc">100% SEO equity preservation &amp; sub-0.8s load</span>
+                </div>
+              </a>
+              <a href="/services/wordpress-web-development" class="mega-item mega-item--wide" role="menuitem">
+                <div class="mega-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="mega-title">WordPress Development Services</span>
+                  <span class="mega-desc">Custom themes &amp; plugins from scratch without template bloat</span>
+                </div>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="/about-sanjeev-kumar-malik" class="nav-link">About Sanjeev Kumar Malik</a></li>
+          <li class="nav-item"><a href="/blogs" class="nav-link">Blogs</a></li>
+          <li class="nav-item"><a href="/contact-us" class="nav-link">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="tel:+919718604362" class="nav-call-badge" title="Call Sanjeev directly">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>+91 97186 04362</span>
+          </a>
+
+          <a href="/contact-us" class="nav-cta open-booking-modal" id="navBookCta">
+            <span class="live-radar-dot" aria-hidden="true"></span>
+            <span>Book Founder Session →</span>
+          </a>
+
+          <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu"
+            aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <a href="/" class="nav-link">Home</a>
+    <div class="mobile-services-accordion" id="mobileServicesAccordion">
+      <div class="mobile-services-header"><a href="/services" class="mobile-services-link"><span>Services</span></a><button type="button" class="mobile-services-toggle" id="mobileServicesToggle" aria-label="Toggle Services submenu" aria-expanded="false"><svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></button></div>
+      <div class="mobile-services-dropdown-list" id="mobileServicesList">
+        <a href="/services/wordpress-web-development" class="mobile-service-item">
+          <span class="item-text"><strong>WordPress Web Development</strong><small>Gutenberg &amp; Custom Headless
+              Stacks</small></span>
+        </a>
+        <a href="/services/ecommerce-website-development" class="mobile-service-item">
+          <span class="item-text"><strong>E-commerce Website Development</strong><small>Shopify, WooCommerce &amp;
+              Razorpay</small></span>
+        </a>
+        <a href="/services/custom-web-application-development" class="mobile-service-item">
+          <span class="item-text"><strong>Custom Web Applications</strong><small>Full-Stack React, Node.js &amp;
+              Next.js</small></span>
+        </a>
+        <a href="/services/website-redesign-speed-optimization" class="mobile-service-item">
+          <span class="item-text"><strong>Website Redesign &amp; Speed</strong><small>Core Web Vitals &amp; Sub-0.8s
+              Loading</small></span>
+        </a>
+        <a href="/services/landing-page-design-development" class="mobile-service-item">
+          <span class="item-text"><strong>Landing Page Design &amp; Dev</strong><small>High-Converting Paid Traffic
+              Funnels</small></span>
+        </a>
+        <a href="/services/ui-ux-design-services" class="mobile-service-item">
+          <span class="item-text"><strong>UI/UX Design Services</strong><small>Figma to Scalable Clean
+              Code</small></span>
+        </a>
+        <a href="/services/web-development-for-startups-smes" class="mobile-service-item">
+          <span class="item-text"><strong>Startups &amp; SMEs Development</strong><small>Rapid MVPs &amp; Fractional CTO
+              Guidance</small></span>
+        </a>
+      </div>
+    </div>
+    <a href="/about-sanjeev-kumar-malik" class="nav-link">About Sanjeev Kumar Malik</a>
+    <a href="/blogs" class="nav-link">Technical Blogs</a>
+    <a href="/contact-us" class="nav-link">Contact Us</a>
+    <a href="/contact-us" class="btn-primary open-booking-modal" style="width: 100%; margin-top: 0.5rem;">Book Founder
+      Session →</a>
+  </div>
+
+
+  <main id="mainContent">
+
+    <!-- Header Section -->
+    <section class="page-header-section">
+      <div class="container">
+        <div class="breadcrumb-nav">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/services">Services</a>
+          <span>/</span>
+          <span>E-commerce Website Development</span>
+        </div>
+        <div class="section-eyebrow">E-commerce Website Development Company - Delhi</div>
+        <h1 class="section-title">Ecommerce Website Development Company - Delhi | Online Store Creation including
+          Payment Gateway - <span class="accent-highlight">Sanjeev Kumar Malik</span></h1>
+        <p class="section-description" style="max-width: 860px; margin: 0 auto;">
+          We build customised Shopify and WooCommerce stores that are fast and headless to reduce lost sales at checkout
+          from online stores in India. Our stores come with fast payment gateways such as UPI, Razorpay and Cashfree. We
+          implement automated shipping solutions as well as multi currency checkout with correct GST.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 01: HERO + CHECKOUT MOCKUP -->
+    <section class="section ecommerce-hero-section">
+      <div class="container">
+        <div class="ecommerce-hero-container">
+          <div class="service-hero-split">
+
+            <!-- LEFT CONTENT -->
+            <div class="service-hero-banner-main">
+              <div class="section-eyebrow" style="margin-bottom: 0.5rem;">
+                Indian Checkout Optimisations
+              </div>
+              <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">
+                70% Cart Abandonment Cliff Removed
+              </h2>
+              <p style="color: var(--text-secondary); line-height: 1.7; font-size: 1.05rem;">
+                7 out of 10 customers leave items in their basket due to slow checkout pages (&gt; 2s), needing to
+                create
+                an account and unclear delivery timeframes. Our e-commerce website development company in Delhi
+                implement
+                fast checkout including one click checkout, inbuilt UPI intent, OTP auto-fill, fast pincode validation
+                with Shiprocket or Delhivery and COD verification.
+              </p>
+              <div class="ecommerce-hero-chips">
+                <span class="hero-tech-chip">&lt;0.8s Product Pages</span>
+                <span class="hero-tech-chip">Fast UPI &amp; Razorpay Checkout</span>
+                <span class="hero-tech-chip">Fast Pincode &amp; COD Verification</span>
+                <span class="hero-tech-chip">Multi Currency (USD/EUR/AED/INR)</span>
+              </div>
+            </div>
+
+            <!-- RIGHT CHECKOUT MOCKUP -->
+            <div class="ecommerce-hero-mockup">
+              <div class="hero-interactive-mockup" id="ecomMockupCard">
+                <div class="mockup-floating-badge">
+                  <span class="radar-dot" style="width: 7px; height: 7px;"></span>
+                  <span>Simple Checkout (UPI • Cards • NetBanking)</span>
+                </div>
+                <div class="mockup-top-header" style="margin-top: 0.5rem;">
+                  <div class="mockup-window-controls">
+                    <span class="mockup-dot red"></span>
+                    <span class="mockup-dot yellow"></span>
+                    <span class="mockup-dot green"></span>
+                  </div>
+                  <div class="mockup-url-pill">
+                    <span>🔒</span> store.sanjeevmalik.dev/checkout
+                  </div>
+                </div>
+                <div class="ecom-product-card">
+                  <div class="ecom-product-thumb">👟</div>
+                  <div class="ecom-product-details">
+                    <span class="ecom-tag-stock">🟢 Stock Available • Ready To Ship</span>
+                    <div class="ecom-title">Acro-Breeze Runners Pro</div>
+                    <div class="ecom-price-row">
+                      <span class="ecom-price-current">₹4,999</span>
+                      <span class="ecom-price-original">₹7,499</span>
+                      <span style="font-size: 0.72rem; color: var(--accent-blue); font-weight: 700;">33% OFF</span>
+                    </div>
+                    <button type="button" class="ecom-btn-cart" id="ecomDemoCartBtn">
+                      <span>⚡ 1 Click Checkout (UPI)</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="ecom-conversion-meter">
+                  <div class="meter-header">
+                    <span style="font-weight: 700; color: var(--text-primary);">
+                      4.8% Conversion Rate Optimisation
+                    </span>
+                    <span style="font-weight: 800; color: var(--accent-blue);">
+                      (Industry Average 1.8%)
+                    </span>
+                  </div>
+                  <div class="meter-bar-track">
+                    <div class="meter-bar-fill"></div>
+                  </div>
+                </div>
+                <div class="payment-rails-row">
+                  <div class="rail-badge">Auto UPI Checkout</div>
+                  <div class="rail-badge">Razorpay &amp; Stripe (USD/AED)</div>
+                  <div class="rail-badge">COD Verified</div>
+                </div>
+                <div style="margin-top: 0.75rem; font-size: 0.72rem; color: var(--text-muted); text-align: center;">
+                  1700+ Shipped • 15 Years Of Experience
+                </div>
+                <div class="mockup-floating-pill-bottom">
+                  <span>🏆 1700+ Delivered • 15 Years Experience</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 02: CORE COMMERCE PILLARS -->
+    <section class="section section-alt ecommerce-pillars-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Commerce Engineering</div>
+          <h2 class="section-title">Fast &amp; Optimised</h2>
+          <p class="section-description" style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+            Our e-commerce website development company in Delhi will always deliver a fast checkout:
+          </p>
+        </div>
+
+        <div class="channels-grid">
+          <div class="channel-card">
+            <div class="channel-icon">🛍️</div>
+            <h3 class="channel-title">Custom Shopify Development (Liquid)</h3>
+            <p class="channel-desc">
+              Our Shopify development in Delhi provides customised development with clean Liquid
+              coding. We include all checkout features including custom cart drawers, subscription options, bundle
+              builder
+              and dynamic upselling.
+            </p>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-icon">⚡</div>
+            <h3 class="channel-title">WooCommerce (Large Catalogues)</h3>
+            <p class="channel-desc">
+              Our WooCommerce development in Delhi includes optimised databases with Redis object
+              caching and database indexing. Search and filtering are super fast even when there are lots of products.
+            </p>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-icon">💳</div>
+            <h3 class="channel-title">Payment &amp; Shipping Automation</h3>
+            <p class="channel-desc">
+              Our e-commerce website development includes payment gateways such as Razorpay,
+              Cashfree, PayU &amp; Stripe. We will also setup automated shipping labels, webhooks and WhatsApp updates
+              with Shiprocket, Bluedart &amp; Delhivery.
+            </p>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-icon">🌍</div>
+            <h3 class="channel-title">Multi Currency</h3>
+            <p class="channel-desc">
+              We will include multi currency support with Geo-IP detection, automatic currency
+              conversion, GST compliant invoice and customs ready documentation. Perfect for D2C who wish to sell
+              globally.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 04: METRIC PROOF STRIP -->
+    <section class="section ecommerce-metrics-section">
+      <div class="container">
+        <div class="service-metrics-strip">
+          <div class="service-metric-item">
+            <div class="service-metric-val">&lt; 1.0s</div>
+            <div class="service-metric-label">Mobile Checkout Load</div>
+            <div class="service-metric-desc">Sub-second payment screens preventing cart abandonment.</div>
+          </div>
+
+          <div class="service-metric-item">
+            <div class="service-metric-val">+34%</div>
+            <div class="service-metric-label">Checkout Conversion Lift</div>
+            <div class="service-metric-desc">Deep UPI Intent flow eliminating static QR screenshot drop-offs.</div>
+          </div>
+
+          <div class="service-metric-item">
+            <div class="service-metric-val">100%</div>
+            <div class="service-metric-label">Payment &amp; ERP Sync</div>
+            <div class="service-metric-desc">Instant real-time webhooks with Razorpay, Shiprocket &amp; Zoho.</div>
+          </div>
+
+          <div class="service-metric-item">
+            <div class="service-metric-val">50k+</div>
+            <div class="service-metric-label">SKU Concurrency</div>
+            <div class="service-metric-desc">Engineered for flash sales without server timeouts or crashes.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 05: DETAILED CAPABILITIES -->
+    <section class="section section-alt ecommerce-capabilities-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Enterprise Commerce Capabilities</div>
+          <h2 class="section-title">Engineered to Turn Indian &amp; Global Browsers into Buyers</h2>
+          <p class="section-description">
+            We combine high-speed frontend ergonomics with robust backend integrations to
+            build stores that maximize average order value (AOV) and lifetime value (LTV).
+          </p>
+        </div>
+
+        <div class="capabilities-matrix-grid">
+          <div class="capability-card">
+            <div class="capability-icon-box">⚡</div>
+            <h3 class="capability-title">Frictionless 2-Step Indian Mobile Checkout</h3>
+            <p class="capability-desc">
+              We replace multi-page checkouts with high-speed 2-step drawers: automatic 6-digit
+              Pincode city/state detection, WebOTP mobile verification, and direct UPI Intent app switching (PhonePe,
+              GPay, Paytm) in 3 seconds.
+            </p>
+            <div class="capability-tags">
+              <span class="capability-tag">UPI 1-Tap</span>
+              <span class="capability-tag">Pincode Lookup</span>
+              <span class="capability-tag">WebOTP API</span>
+            </div>
+          </div>
+
+          <div class="capability-card">
+            <div class="capability-icon-box">🎨</div>
+            <h3 class="capability-title">Custom Shopify Plus &amp; Liquid Engineering</h3>
+            <p class="capability-desc">
+              Say goodbye to 25 conflicting monthly Shopify apps that slow your store down. We
+              write native Liquid, custom metafields, cart drawers, and product bundlers directly into your theme with
+              zero recurring app fees.
+            </p>
+            <div class="capability-tags">
+              <span class="capability-tag">Custom Liquid</span>
+              <span class="capability-tag">Zero App Bloat</span>
+              <span class="capability-tag">Shopify OS 2.0</span>
+            </div>
+          </div>
+
+          <div class="capability-card">
+            <div class="capability-icon-box">🗄️</div>
+            <h3 class="capability-title">WooCommerce Scaled to Millions in GMV</h3>
+            <p class="capability-desc">
+              We tune WooCommerce for high traffic: migrating to High-Performance Order Storage
+              (HPOS), offloading session cart queries to Redis, configuring Elasticsearch for instant product search,
+              and
+              tuning MySQL caches.
+            </p>
+            <div class="capability-tags">
+              <span class="capability-tag">HPOS Architecture</span>
+              <span class="capability-tag">Elasticsearch</span>
+              <span class="capability-tag">Redis Cache</span>
+            </div>
+          </div>
+
+          <div class="capability-card">
+            <div class="capability-icon-box">🌍</div>
+            <h3 class="capability-title">Multi-Currency &amp; Cross-Border Export Setup</h3>
+            <p class="capability-desc">
+              Expand into the US, UK, Middle East, and Australia. We architect automated Geo-IP
+              pricing, fixed psychological currency tiers ($49 USD, 180 AED), duty calculations, and Stripe
+              international
+              settlements with RBI FIRC compliance.
+            </p>
+            <div class="capability-tags">
+              <span class="capability-tag">Stripe Forex</span>
+              <span class="capability-tag">Geo-IP Routing</span>
+              <span class="capability-tag">Cross-Border</span>
+            </div>
+          </div>
+
+          <div class="capability-card">
+            <div class="capability-icon-box">📦</div>
+            <h3 class="capability-title">Logistics &amp; Carrier Webhook Automation</h3>
+            <p class="capability-desc">
+              Direct REST API integrations with Shiprocket, Delhivery, Bluedart, and DHL Express.
+              Automate waybill generation, cash-on-delivery (COD) verification, and customer WhatsApp tracking alerts
+              upon
+              fulfillment.
+            </p>
+            <div class="capability-tags">
+              <span class="capability-tag">Shiprocket API</span>
+              <span class="capability-tag">Delhivery</span>
+              <span class="capability-tag">WhatsApp Tracking</span>
+            </div>
+          </div>
+
+          <div class="capability-card">
+            <div class="capability-icon-box">📈</div>
+            <h3 class="capability-title">High-AOV Upsells &amp; Sticky Cart Architecture</h3>
+            <p class="capability-desc">
+              We build sliding cart drawers equipped with dynamic free shipping progress bars,
+              one-click complimentary product add-ons, and post-purchase checkout upsells that lift average order value
+              by
+              18% to 24% immediately.
+            </p>
+            <div class="capability-tags">
+              <span class="capability-tag">Slide Cart</span>
+              <span class="capability-tag">Progress Bar</span>
+              <span class="capability-tag">+22% AOV</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 06: CASE STUDY -->
+    <section class="section ecommerce-case-study-section">
+      <div class="container">
+        <div class="service-case-study-card">
+          <div class="case-study-badge">🟢 VERIFIED COMMERCE CASE STUDY</div>
+
+          <h3 class="case-study-title">
+            How a Gurgaon D2C Fashion Brand Scaled to ₹1.8 Cr/Month With a Custom Store Rebuild
+          </h3>
+
+          <div class="case-study-grid">
+            <div>
+              <p style="color: var(--text-secondary); line-height: 1.7; font-size: 1.05rem; margin-bottom: 1.25rem;">
+                <strong>The Challenge:</strong> A fast-growing direct-to-consumer apparel brand based in Gurgaon was
+                losing over 72% of its mobile ad traffic on checkout. Their Shopify store was bogged down with 24
+                third-party apps (reviews, popups, bundles, sticky bars), causing mobile page loads to exceed 5.2
+                seconds
+                and crashing during festive sale spikes.
+              </p>
+
+              <p style="color: var(--text-secondary); line-height: 1.7; font-size: 1.05rem; margin-bottom: 1.5rem;">
+                <strong>The Architectural Intervention:</strong> Sanjeev Kumar Malik completely rebuilt their storefront
+                using a bespoke custom Liquid theme, writing custom JavaScript for native slide carts and bundle
+                recommendations. We integrated Razorpay Magic Checkout with 1-click UPI Intent and automated Shiprocket
+                courier selection.
+              </p>
+
+              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <span class="hero-tech-chip">✓ Mobile LCP: 0.84s</span>
+                <span class="hero-tech-chip">✓ 21 Apps Decommissioned</span>
+                <span class="hero-tech-chip">✓ Revenue: +112%</span>
+              </div>
+            </div>
+
+            <div class="case-metrics-matrix">
+              <div class="case-metric-box">
+                <div class="case-metric-num" style="color: var(--accent-blue);">0.84s</div>
+                <div class="case-metric-label">Mobile Page Speed</div>
+                <div class="case-metric-sub">Down from 5.2s initial load</div>
+              </div>
+
+              <div class="case-metric-box">
+                <div class="case-metric-num" style="color: var(--accent-blue);">+112%</div>
+                <div class="case-metric-label">Gross Revenue Lift</div>
+                <div class="case-metric-sub">Scaled smoothly to ₹1.8 Cr/mo</div>
+              </div>
+
+              <div class="case-metric-box">
+                <div class="case-metric-num" style="color: var(--accent-blue);">-42%</div>
+                <div class="case-metric-label">Cart Abandonment</div>
+                <div class="case-metric-sub">Immediate drop in mobile drop-offs</div>
+              </div>
+
+              <div class="case-metric-box">
+                <div class="case-metric-num" style="color: var(--accent-blue);">₹75k/mo</div>
+                <div class="case-metric-label">SaaS App Fees Saved</div>
+                <div class="case-metric-sub">Eliminated bloated recurring subscriptions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 07: DELIVERABLES CHECKLIST -->
+    <section class="section section-alt ecommerce-deliverables-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Commerce Deliverables Scope</div>
+          <h2 class="section-title">What Every E-Commerce Store Build Includes</h2>
+          <p class="section-description">
+            A fully production-ready e-commerce platform engineered for immediate sales,
+            scale, and seamless accounting compliance.
+          </p>
+        </div>
+
+        <div class="deliverables-checklist-grid">
+          <div class="deliverable-item">
+            <div class="deliverable-icon">✓</div>
+            <div>
+              <div class="deliverable-title">Bespoke Storefront Theme (0 Bloated Apps)</div>
+              <div class="deliverable-desc">
+                Custom-coded Shopify Liquid or WooCommerce PHP theme engineered for sub-second
+                mobile speeds.
+              </div>
+            </div>
+          </div>
+
+          <div class="deliverable-item">
+            <div class="deliverable-icon">✓</div>
+            <div>
+              <div class="deliverable-title">Native UPI Intent &amp; Payment Gateway Setup</div>
+              <div class="deliverable-desc">
+                Fully verified integration with Razorpay, Cashfree, Paytm, and Stripe with
+                instant settlement routing.
+              </div>
+            </div>
+          </div>
+
+          <div class="deliverable-item">
+            <div class="deliverable-icon">✓</div>
+            <div>
+              <div class="deliverable-title">Automated Logistics &amp; Shipping Webhooks</div>
+              <div class="deliverable-desc">
+                Real-time sync with Shiprocket, Delhivery, or Bluedart for automatic AWB
+                printing and tracking.
+              </div>
+            </div>
+          </div>
+
+          <div class="deliverable-item">
+            <div class="deliverable-icon">✓</div>
+            <div>
+              <div class="deliverable-title">Indian GST &amp; Tax Compliance Engine</div>
+              <div class="deliverable-desc">
+                Automated GSTIN validation, HSN code classification, and customized PDF tax
+                invoice generation.
+              </div>
+            </div>
+          </div>
+
+          <div class="deliverable-item">
+            <div class="deliverable-icon">✓</div>
+            <div>
+              <div class="deliverable-title">Conversion-Driven Slide Cart &amp; Upsells</div>
+              <div class="deliverable-desc">
+                Dynamic free shipping progress thresholds and 1-click product add-ons built to
+                lift AOV.
+              </div>
+            </div>
+          </div>
+
+          <div class="deliverable-item">
+            <div class="deliverable-icon">✓</div>
+            <div>
+              <div class="deliverable-title">Full IP Handover &amp; Admin Training</div>
+              <div class="deliverable-desc">
+                Complete store ownership, staff inventory management walk-through, and 30 days
+                direct founder support.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 08: PLATFORM DECISION MATRIX -->
+    <section class="section ecommerce-decision-section">
+      <div class="container">
+        <div class="decision-matrix-card">
+          <div class="section-eyebrow" style="background: rgba(37, 99, 235, 0.1);">
+            Platform Decision Matrix
+          </div>
+
+          <h3 style="font-size: 1.85rem; margin-bottom: 0.75rem;">
+            Shopify vs WooCommerce vs Headless Commerce — Which One Fits Your Scale?
+          </h3>
+
+          <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+            Selecting the wrong e-commerce engine costs lakhs in replatforming down the road. Here is an honest
+            architectural comparison.
+          </p>
+
+          <div class="table-scroll-wrapper" data-cols="4">
+<table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Evaluation Metric</th>
+                <th>Custom Shopify Store</th>
+                <th>Enterprise WooCommerce</th>
+                <th>Headless Commerce (Next.js + Shopify/Medusa)</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td><strong>Best Suited For</strong></td>
+                <td>D2C brands seeking rapid go-to-market, reliable hosted checkout, and minimal server management.</td>
+                <td>
+                  Brands demanding 100% data ownership, zero platform revenue share, and complex custom product rules.
+                </td>
+                <td>High-volume omnichannel brands demanding sub-300ms mobile speed and bespoke frontend UX.</td>
+              </tr>
+
+              <tr>
+                <td><strong>Ongoing Platform Costs</strong></td>
+                <td>Monthly subscription + transaction fees + app fees.</td>
+                <td>Zero software licensing; only server hosting &amp; payment gateway transaction fees.</td>
+                <td>Custom edge hosting (Vercel/AWS) + backend API costs.</td>
+              </tr>
+
+              <tr>
+                <td><strong>Checkout Customization</strong></td>
+                <td>Shopify Plus required for deep checkout script overrides; standard themes use hosted flow.</td>
+                <td>100% unconstrained — custom OTP steps, custom GST input, custom COD rules, and upsells.</td>
+                <td>Fully custom frontend checkout with tokenized headless gateway APIs.</td>
+              </tr>
+
+              <tr>
+                <td><strong>Mobile Performance &amp; CWV</strong></td>
+                <td>90-95/100 with lean Liquid code; degrades if third-party marketing apps are over-installed.</td>
+                <td>95-99/100 when optimized with Redis, WP-CLI script management, and modern CDN rules.</td>
+                <td>100/100 Core Web Vitals natively through edge static pre-rendering.</td>
+              </tr>
+
+              <tr>
+                <td><strong>Time to Market</strong></td>
+                <td>2 to 3 weeks for full custom storefront.</td>
+                <td>3 to 5 weeks including custom theme &amp; gateway testing.</td>
+                <td>6 to 10 weeks for full headless API integration.</td>
+              </tr>
+            </tbody>
+          </table>
+</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 09: FOUR-STEP PROCESS -->
+    <section class="section section-alt ecommerce-process-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Architecture Workflow</div>
+          <h2 class="section-title">4 Stage E-Commerce Process</h2>
+          <p class="section-description">
+            How our e-commerce website development company in Delhi will build your store.
+          </p>
+        </div>
+
+        <div class="process-flow-grid">
+          <div class="process-card">
+            <div class="process-card-header">
+              <span class="process-step-pill">Stage 01 • Strategy</span>
+              <span class="process-step-num">01</span>
+            </div>
+            <h3 class="process-card-title">Product, Customer &amp; Revenue Strategy</h3>
+            <p class="process-card-desc">
+              We analyse your catalog structure, customer demographics, average order value, and conversion friction
+              points across Indian and global buyer journeys.
+            </p>
+            <div class="process-deliverable-tag">✓ Conversion Blueprint</div>
+          </div>
+
+          <div class="process-card">
+            <div class="process-card-header">
+              <span class="process-step-pill">Stage 02 • High-Conversion UI</span>
+              <span class="process-step-num">02</span>
+            </div>
+            <h3 class="process-card-title">Fast Mobile Product Pages &amp; Instant Cart Triggers</h3>
+            <p class="process-card-desc">
+              We design intuitive product filters, sticky mobile Add-to-Cart triggers, transparent delivery timelines,
+              and
+              trust badges engineered to eliminate buyer hesitation.
+            </p>
+            <div class="process-deliverable-tag">✓ Mobile UX Prototype</div>
+          </div>
+
+          <div class="process-card">
+            <div class="process-card-header">
+              <span class="process-step-pill">Stage 03 • Integrations</span>
+              <span class="process-step-num">03</span>
+            </div>
+            <h3 class="process-card-title">Platform, Gateways &amp; Shipping Setup</h3>
+            <p class="process-card-desc">
+              Full integration with payment gateways (Razorpay, Cashfree, Stripe), automated Shiprocket/Delhivery
+              logistics, Indian GST rules, and WhatsApp order alerts.
+            </p>
+            <div class="process-deliverable-tag">✓ Automated Payment Rails</div>
+          </div>
+
+          <div class="process-card">
+            <div class="process-card-header">
+              <span class="process-step-pill">Stage 04 • Stress Testing</span>
+              <span class="process-step-num">04</span>
+            </div>
+            <h3 class="process-card-title">Concurrency Stress Testing &amp; Go-Live</h3>
+            <p class="process-card-desc">
+              Simulated peak concurrent traffic tests ensure your cart, checkout, and inventory sync never fail during
+              festive flash sales and influencer campaigns.
+            </p>
+            <div class="process-deliverable-tag">✓ 100% Tested Live Store</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 10: FAQ -->
+    <section class="section ecommerce-faq-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Frequently Asked Questions</div>
+          <h2 class="section-title">E-Commerce Development FAQ</h2>
+          <p class="section-description">
+            Straightforward guidance on platform choices, Indian payment setups, logistics,
+            and store scaling.
+          </p>
+        </div>
+
+        <div class="faq-accordion">
+
+          <div class="faq-item">
+            <button class="faq-question-btn" type="button" aria-expanded="false">
+              <span>Should I choose Shopify or WooCommerce for my e-commerce business?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                It depends on your business model: choose <strong>Shopify</strong> if you want a reliable hosted
+                solution
+                where you never have to manage servers, security patches, or checkout scaling yourself, and are
+                comfortable paying monthly fees. Choose <strong>WooCommerce</strong> if you want 100% data ownership,
+                zero
+                platform transaction percentages, complete control over customer data, and deep custom business logic or
+                Indian payment flow overrides.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn" type="button" aria-expanded="false">
+              <span>How do you fix high mobile cart abandonment for Indian shoppers?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                We eliminate the top four reasons Indian shoppers drop off: 1) we remove mandatory password creation,
+                allowing pure 10-digit mobile number guest checkout; 2) we auto-fill City and State the moment 6 digits
+                of
+                Pincode are entered; 3) we implement deep UPI Intent (PhonePe/GPay app-switching) instead of showing
+                static desktop QR codes; and 4) we integrate WebOTP autofill so SMS verification takes zero manual
+                typing.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn" type="button" aria-expanded="false">
+              <span>Can your stores handle sudden flash sales or high festival traffic?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes. For WooCommerce stores, we configure Redis in-memory object caching, OPcache PHP acceleration, and
+                high-concurrency database connection pooling. Static assets are served via Cloudflare global edge
+                network.
+                For Shopify, custom Liquid themes are architected to operate well within Shopify’s API rate limits,
+                ensuring sub-second performance even during Diwali or Black Friday traffic surges.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn" type="button" aria-expanded="false">
+              <span>How do you handle Indian GST invoice generation and HSN compliance?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                We configure automated GST calculation (CGST + SGST for intra-state, IGST for inter-state) based on
+                customer delivery pincodes. For B2B clients, we include an optional B2B GSTIN field at checkout that
+                validates the corporate GST number in real time and automatically prints a compliant GST tax invoice
+                with
+                HSN codes upon purchase.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn" type="button" aria-expanded="false">
+              <span>Can you integrate our existing warehouse ERP or physical retail POS?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes. We have built custom bi-directional webhooks and API sync pipelines connecting online store
+                inventory with SAP, Zoho Inventory, Busy, Tally, and custom ERP systems. When an item is purchased in an
+                offline retail store, stock counts update online within seconds, preventing accidental overselling.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn" type="button" aria-expanded="false">
+              <span>What is your typical build timeline for a custom e-commerce store?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                A full custom storefront—including bespoke design, payment gateway integration, shipping automation,
+                catalog import, and mobile testing—typically takes 3 to 5 weeks. We provide clear milestone reviews at
+                every stage so your team can upload products while engineering is underway.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 11: FINAL CTA BANNER -->
+    <section class="section ecommerce-final-cta-section">
+      <div class="container">
+        <div class="contact-hero-banner">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 0.5rem;">Scale Your Online Revenue</div>
+            <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Want a fast e-commerce store?</h2>
+            <p style="color: var(--text-secondary); max-width: 600px;">
+              Chat directly to Sanjeev Kumar Malik our e-commerce website developer in Delhi to design your store
+              blueprint, analyse your tech stack and see how long a custom build will take. We will analyse your catalog
+              &amp; current conversion rate to deliver the fastest route to a selling store.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="/contact-us" class="btn-primary">Book Founder Session →</a>
+            <a href="/services/custom-web-application-development" class="btn-secondary">
+              Next: Custom Web Applications →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h3 class="footer-brand-title">Sanjeev Kumar Malik</h3>
+          <p class="footer-brand-desc">
+            Principal Web Development Architect &amp; Consultant helping businesses build powerful websites through
+            Custom Development, E-commerce, and Modern Web Technologies across Delhi NCR.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/about-sanjeev-kumar-malik">About Sanjeev Kumar Malik</a></li>
+            <li><a href="/blogs">Technical Blogs</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Services Directory</h4>
+          <ul class="footer-links">
+            <li><a href="/services/wordpress-web-development">WordPress Development</a></li>
+            <li><a href="/services/ecommerce-website-development">E-commerce Development</a></li>
+            <li><a href="/services/custom-web-application-development">Custom Web Applications</a></li>
+            <li><a href="/services/website-redesign-speed-optimization">Website Redesign &amp; Speed</a></li>
+            <li><a href="/services/landing-page-design-development">Landing Page Design</a></li>
+            <li><a href="/services/ui-ux-design-services">UI/UX Design Services</a></li>
+            <li><a href="/services/web-development-for-startups-smes">Startups &amp; SMEs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Direct Contact</h4>
+          <div class="footer-contact-list">
+            <a href="mailto:info@sanjeevkumarmalik.in" class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>info@sanjeevkumarmalik.in</span>
+            </a>
+            <a href="tel:+919718604362" class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>+91 97186 04362</span>
+            </a>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Delhi NCR, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="currentYear">2026</span> Sanjeev Kumar Malik. All Rights Reserved.</div>
+        <div class="footer-status-pill">
+          <span class="live-radar-dot" style="width: 7px; height: 7px;" aria-hidden="true"></span>
+          <span>Designed by <a href="https://buzzspiremedia.com/" target="_blank" rel="noopener noreferrer">Buzzspire
+              Media Pvt. Ltd.</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+
+</html>
