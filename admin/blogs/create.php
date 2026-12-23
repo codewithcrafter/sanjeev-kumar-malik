@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth-check.php';
 require_once __DIR__ . '/../../includes/blog-functions.php';
+require_once __DIR__ . '/../../includes/blog-sync.php';
 
 $pageTitle = 'Create Blog Article';
 $breadcrumbs = [['label' => 'Blog Management', 'url' => '/admin/blogs/index.php'], ['label' => 'Create']];
@@ -114,7 +115,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $blogId = (int) $pdo->lastInsertId();
                 sync_blog_tags($pdo, $blogId, $form['tags']);
 
-                set_flash('success', 'Blog article created successfully.');
+                if ($status === 'published') {
+                    $syncRes = sync_all_blog_artifacts($pdo);
+                    if (!$syncRes['ok']) {
+                        $_SESSION['_sync_error'] = $syncRes['error'] ?? 'Synchronization failed.';
+                        set_flash('error', 'Blog published, but sitemap/llms/Markdown sync failed: ' . $_SESSION['_sync_error']);
+                    } else {
+                        unset($_SESSION['_sync_error']);
+                        set_flash('success', 'Blog article published and synchronized.');
+                    }
+                } else {
+                    set_flash('success', 'Blog draft created successfully.');
+                }
                 redirect('/admin/blogs/edit.php?id=' . $blogId);
             } catch (Throwable $ex) {
                 $error = $ex instanceof RuntimeException ? $ex->getMessage() : 'Could not save blog article.';

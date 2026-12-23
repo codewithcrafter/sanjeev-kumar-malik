@@ -59,9 +59,6 @@ declare(strict_types=1);
       </ul>
 
       <div class="nav-actions">
-        <a href="tel:+919718604362" class="nav-call-badge" title="Call Sanjeev directly">
-          <span>+91 97186 04362</span>
-        </a>
         <a href="/contact-us" class="nav-cta open-booking-modal" id="navBookCta">
           <span class="live-radar-dot" aria-hidden="true"></span>
           <span>Book Founder Session →</span>

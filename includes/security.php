@@ -234,8 +234,8 @@ function sanitize_blog_html(string $html): string
         'thead' => [],
         'tbody' => [],
         'tr' => [],
-        'th' => ['scope'],
-        'td' => [],
+        'th' => ['scope', 'colspan', 'rowspan'],
+        'td' => ['colspan', 'rowspan'],
         'div' => ['class'],
         'span' => ['class'],
     ];

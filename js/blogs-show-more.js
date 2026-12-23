@@ -13,6 +13,7 @@
     var tag = wrap.getAttribute('data-tag') || '';
     var category = wrap.getAttribute('data-category') || 'all';
     var q = wrap.getAttribute('data-q') || '';
+    var excludeId = parseInt(wrap.getAttribute('data-exclude-id') || '0', 10);
     var isLoading = false;
 
     var loadedSlugs = new Set();
@@ -106,6 +107,7 @@
       if (tag) params.set('tag', tag);
       if (category && category !== 'all') params.set('category', category);
       if (q) params.set('q', q);
+      if (excludeId > 0) params.set('exclude_id', String(excludeId));
 
       try {
         var res = await fetch('/api/blogs-list.php?' + params.toString());

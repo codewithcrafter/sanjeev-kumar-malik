@@ -3,21 +3,56 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/blog-functions.php';
+require_once __DIR__ . '/includes/markdown.php';
 
 $slug = trim((string) ($_GET['slug'] ?? ''));
 $post = null;
 $tags = [];
 $relatedArticles = [];
 
+$mdPath = $slug !== '' ? md_resolve_path('blogs', $slug) : null;
+$mdDoc = $mdPath ? md_parse_file($mdPath) : null;
+
 if ($slug !== '') {
     try {
         $pdo = get_db();
-        $post = get_published_blog_by_slug($pdo, $slug);
+        $dbPost = get_published_blog_by_slug($pdo, $slug);
+        if ($mdDoc) {
+            $meta = $mdDoc['meta'];
+            $post = is_array($dbPost) ? $dbPost : [];
+            $post['slug'] = $slug;
+            $post['title'] = $mdDoc['title'] !== '' ? $mdDoc['title'] : ($post['title'] ?? 'Article');
+            $post['excerpt'] = $mdDoc['summary'] !== '' ? $mdDoc['summary'] : ($post['excerpt'] ?? '');
+            $post['content'] = $mdDoc['content_html'] !== '' ? $mdDoc['content_html'] : ($post['content'] ?? '');
+            $post['meta_title'] = ($meta['meta_title'] ?? '') !== '' ? $meta['meta_title'] : ($post['meta_title'] ?? $post['title']);
+            $post['meta_description'] = ($meta['meta_description'] ?? '') !== '' ? $meta['meta_description'] : ($post['meta_description'] ?? $post['excerpt']);
+            $post['meta_keywords'] = $meta['meta_keywords'] ?? ($post['meta_keywords'] ?? '');
+            $post['published_at'] = ($meta['published_date'] ?? '') !== '' ? $meta['published_date'] : ($post['published_at'] ?? '');
+            $post['updated_at'] = ($meta['updated_date'] ?? '') !== '' ? $meta['updated_date'] : ($post['updated_at'] ?? '');
+            $post['author_name'] = ($meta['author'] ?? '') !== '' ? $meta['author'] : ($post['author_name'] ?? 'Sanjeev Kumar Malik');
+            $post['author_designation'] = ($meta['author_designation'] ?? '') !== '' ? $meta['author_designation'] : ($post['author_designation'] ?? 'Principal Web Architect • Delhi NCR & Global');
+            $post['featured_image'] = ($meta['featured_image'] ?? '') !== '' ? $meta['featured_image'] : ($post['featured_image'] ?? '/assets/images/Web-Development.webp');
+            $post['featured_image_alt'] = ($meta['image_description'] ?? '') !== '' ? $meta['image_description'] : ($post['featured_image_alt'] ?? $post['title']);
+            $post['category_name'] = ($meta['category'] ?? '') !== '' ? $meta['category'] : ($post['category_name'] ?? 'Engineering');
+            $post['category_slug'] = ($meta['category_slug'] ?? '') !== '' ? $meta['category_slug'] : ($post['category_slug'] ?? 'webapps');
+            if (!empty($meta['tags'])) {
+                foreach (array_filter(array_map('trim', explode(',', $meta['tags']))) as $tName) {
+                    $tags[] = ['name' => $tName, 'slug' => slugify($tName)];
+                }
+            } elseif ($dbPost) {
+                $tags = get_blog_tags($pdo, (int) $dbPost['id']);
+            }
+        } else {
+            $post = $dbPost;
+            if ($post) {
+                $tags = get_blog_tags($pdo, (int) $post['id']);
+            }
+        }
+
         if ($post) {
-            $tags = get_blog_tags($pdo, (int) $post['id']);
             $allPublished = get_published_blogs($pdo);
             foreach ($allPublished as $item) {
-                if ((int) $item['id'] !== (int) $post['id']) {
+                if (($item['slug'] ?? '') !== $slug) {
                     $relatedArticles[] = $item;
                     if (count($relatedArticles) >= 3) {
                         break;
@@ -26,7 +61,28 @@ if ($slug !== '') {
             }
         }
     } catch (Throwable $ex) {
-        $post = null;
+        if ($mdDoc && !$post) {
+            $meta = $mdDoc['meta'];
+            $post = [
+                'slug' => $slug,
+                'title' => $mdDoc['title'] ?: 'Article',
+                'excerpt' => $mdDoc['summary'],
+                'content' => $mdDoc['content_html'],
+                'meta_title' => $meta['meta_title'] ?? $mdDoc['title'],
+                'meta_description' => $meta['meta_description'] ?? $mdDoc['summary'],
+                'meta_keywords' => $meta['meta_keywords'] ?? '',
+                'published_at' => $meta['published_date'] ?? date('Y-m-d'),
+                'updated_at' => $meta['updated_date'] ?? '',
+                'author_name' => $meta['author'] ?? 'Sanjeev Kumar Malik',
+                'author_designation' => $meta['author_designation'] ?? 'Principal Web Architect • Delhi NCR & Global',
+                'featured_image' => $meta['featured_image'] ?? '/assets/images/Web-Development.webp',
+                'featured_image_alt' => $meta['image_description'] ?? $mdDoc['title'],
+                'category_name' => $meta['category'] ?? 'Engineering',
+                'category_slug' => $meta['category_slug'] ?? 'webapps',
+            ];
+        } else {
+            $post = null;
+        }
     }
 }
 

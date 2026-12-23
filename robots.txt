@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /logs/
+Disallow: /content/
+Disallow: /markdown/
+Disallow: /.agent/
 
 Sitemap: http://demo.sanjeevkumarmalik.in/sitemap.xml

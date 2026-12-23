@@ -64,6 +64,7 @@
           e.preventDefault();
           pendingForm = form;
           if (msgEl) msgEl.textContent = form.getAttribute('data-confirm') || 'Delete this record permanently?';
+          if (confirmBtn) confirmBtn.textContent = form.getAttribute('data-confirm-btn') || 'Delete Permanently';
           modal?.classList.add('open');
           modal?.setAttribute('aria-hidden', 'false');
         });
@@ -79,6 +80,36 @@
       confirmBtn?.addEventListener('click', () => {
         if (pendingForm) pendingForm.submit();
       });
+
+      // Lightweight 15-second polling for unread leads badge
+      const leadsBadge = document.getElementById('leadsUnreadBadge');
+      const refreshLeadsBadge = async () => {
+        if (!leadsBadge || document.hidden) return;
+        try {
+          const res = await fetch('/admin/leads/unread-count.php', {
+            credentials: 'same-origin',
+            headers: { 'Accept': 'application/json' },
+            cache: 'no-store'
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || !data.ok) return;
+          const count = Number(data.unread_count || 0);
+          leadsBadge.textContent = data.badge_text || (count > 99 ? '99+' : String(count));
+          leadsBadge.setAttribute('aria-label', count + ' unread leads');
+          leadsBadge.hidden = count <= 0;
+        } catch (err) {
+          // Silent network retry on next interval
+        }
+      };
+
+      if (leadsBadge) {
+        window.__refreshLeadsUnreadBadge = refreshLeadsBadge;
+        window.setInterval(refreshLeadsBadge, 15000);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) refreshLeadsBadge();
+        });
+      }
     })();
   </script>
 </body>

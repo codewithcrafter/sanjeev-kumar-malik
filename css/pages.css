@@ -96,7 +96,7 @@
   width: 100%;
   max-width: 430px;
   background: var(--grad-feature);
-  border: 1px solid rgba(140, 175, 210, 0.28);
+  border: 1px solid rgba(190, 24, 93, 0.28);
   border-radius: var(--radius-xl);
   padding: 1rem;
   box-shadow: var(--shadow-lg);
@@ -104,7 +104,7 @@
 
 .hero-profile-card .hero-tech-chip {
   background-color: rgba(17, 21, 28, 0.65);
-  border-color: rgba(52, 120, 212, 0.35);
+  border-color: rgba(190, 24, 93, 0.35);
   color: var(--color-heading);
   font-size: 0.74rem;
 }
@@ -131,7 +131,7 @@
   right: 0.75rem;
   bottom: 0.75rem;
   background-color: rgba(17, 21, 28, 0.94);
-  border: 1px solid rgba(52, 120, 212, 0.35);
+  border: 1px solid rgba(190, 24, 93, 0.35);
   color: var(--color-heading);
   border-radius: var(--radius-md);
   padding: 0.72rem 0.95rem;
@@ -174,8 +174,8 @@
 .floating-badge {
   position: absolute;
   z-index: 2;
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(145deg, #fdf6fa 0%, #fdf2f8 65%, #fae8ff 100%);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 0.65rem 0.9rem;
   box-shadow: var(--shadow-md);
@@ -227,13 +227,13 @@
 }
 
 .service-card {
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(155deg, #FFFFFF 0%, #fdf6fa 65%, #fdf2f8 100%);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
   transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
 }
 
@@ -356,8 +356,8 @@
 }
 
 .about-trust-item {
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(145deg, #fdf6fa 0%, #fdf2f8 65%, #fae8ff 100%);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 0.85rem 1rem;
   font-size: 0.84rem;
@@ -379,11 +379,11 @@
 .bento-principle-card,
 .tech-matrix-card,
 .guarantee-card {
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(155deg, #FFFFFF 0%, #fdf6fa 65%, #fdf2f8 100%);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.85rem;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
   transition: border-color var(--t-fast), box-shadow var(--t-fast);
 }
 
@@ -517,11 +517,11 @@
 }
 
 .timeline-card {
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(150deg, #FFFFFF 0%, #fdf6fa 52%, #fdf2f8 100%);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
 }
 
 .timeline-year-tag {
@@ -564,15 +564,16 @@
 }
 
 .comparison-card {
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(155deg, #FFFFFF 0%, #fdf6fa 65%, #fdf2f8 100%);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 2rem;
 }
 
 .comparison-sanjeev {
-  border-color: var(--primary-blue);
-  border-top: 4px solid var(--primary-blue);
+  background: linear-gradient(140deg, #fdf2f8 0%, #fae8ff 60%, #f3e8ff 100%);
+  border-color: var(--border-strong);
+  border-top: 4px solid var(--emerald);
   box-shadow: var(--shadow-md);
 }
 
@@ -671,8 +672,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 1.25rem;
-  background-color: #071024;
-  border-bottom: 1px solid rgba(220, 230, 244, 0.12);
+  background-color: #193027;
+  border-bottom: 1px solid rgba(220, 231, 220, 0.16);
 }
 
 .terminal-controls {
@@ -691,11 +692,11 @@
 }
 
 .tl-yellow {
-  background-color: #60A5FA;
+  background-color: #9333ea;
 }
 
 .tl-green {
-  background-color: #38A5FF;
+  background-color: #be185d;
 }
 
 .terminal-title-bar {
@@ -720,9 +721,9 @@
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--color-heading);
-  background-color: var(--color-card);
-  border: 1px solid rgba(52, 120, 212, 0.42);
+  color: #FFFFFF;
+  background-color: #be185d;
+  border: 1px solid rgba(220, 231, 220, 0.28);
   padding: 0.35rem 0.78rem;
   border-radius: var(--radius-sm);
   transition: background-color var(--t-fast);
@@ -730,7 +731,7 @@
 
 .btn-copy-code:hover,
 .btn-copy-code.copied {
-  background-color: var(--color-primary);
+  background-color: #9333ea;
   color: #FFFFFF;
 }
 
@@ -740,7 +741,8 @@
   font-family: var(--font-mono);
   font-size: 0.84rem;
   line-height: 1.72;
-  color: var(--color-heading);
+  background-color: #203D32;
+  color: #fdf6fa;
 }
 
 .syn-comment {
@@ -748,7 +750,7 @@
 }
 
 .syn-kw {
-  color: #38A5FF;
+  color: #be185d;
 }
 
 .syn-var {
@@ -757,7 +759,7 @@
 }
 
 .syn-prop {
-  color: #93C5FD;
+  color: #a21caf;
 }
 
 .syn-str {
@@ -765,7 +767,7 @@
 }
 
 .syn-num {
-  color: #60A5FA;
+  color: #9333ea;
 }
 
 /* 5. SERVICES OVERVIEW PAGE (/services) */
@@ -829,26 +831,26 @@
 }
 
 .service-hub-card {
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(155deg, #FFFFFF 0%, #fdf6fa 65%, #fdf2f8 100%);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
   transition: border-color var(--t-fast), box-shadow var(--t-fast);
 }
 
 .service-hub-card:hover {
-  border-color: var(--primary-blue);
+  border-color: var(--emerald);
   box-shadow: var(--shadow-md);
 }
 
 .service-hub-card.featured-card {
   grid-column: 1 / -1;
-  border-color: var(--primary-blue);
-  border-top: 4px solid var(--primary-blue);
+  background: linear-gradient(140deg, #fdf2f8 0%, #fae8ff 56%, #f3e8ff 100%);
+  border-color: var(--border-strong);
 }
 
 .service-card-badge-row {
@@ -950,7 +952,7 @@
   box-sizing: border-box;
 }
 
-.service-hero-split > * {
+.service-hero-split>* {
   min-width: 0;
 }
 
@@ -977,6 +979,7 @@
 }
 
 @media (max-width: 960px) {
+
   .service-hero-split,
   .ecommerce-hero-container .service-hero-split {
     grid-template-columns: 1fr;
@@ -985,6 +988,7 @@
 }
 
 @media (max-width: 600px) {
+
   .service-hero-container,
   .ecommerce-hero-container {
     padding: 1.35rem;
@@ -992,9 +996,9 @@
 }
 
 .service-hero-form-card {
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
-  border-top: 4px solid var(--primary-blue);
+  background: linear-gradient(145deg, #fdf6fa 0%, #fdf2f8 65%, #fae8ff 100%);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--emerald);
   border-radius: var(--radius-xl);
   padding: 1.85rem;
   box-shadow: var(--shadow-md);
@@ -1063,50 +1067,55 @@
   }
 }
 
-/* Mockup Showcase Cards (All 7 Service Pages) */
+/* Mockup Showcase Cards (All 7 Service Pages — Compact Miniature Dashboard) */
 .hero-interactive-mockup {
   margin-top: 0rem;
   background-color: var(--pure-white);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-xl);
-  padding: 1.25rem;
+  padding: 1rem 1.05rem;
   box-shadow: var(--shadow-md);
   width: 100%;
-  max-width: 560px;
+  max-width: 520px;
+  box-sizing: border-box;
 }
 
 .mockup-floating-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--deep-royal-blue);
   background-color: var(--light-blue-bg);
-  padding: 0.25rem 0.7rem;
+  padding: 0.22rem 0.65rem;
   border-radius: var(--radius-pill);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.55rem;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.35;
 }
 
 .mockup-top-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.9rem;
+  gap: 0.6rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
   border-bottom: 1px solid var(--border-color);
 }
 
 .mockup-window-controls {
   display: inline-flex;
   gap: 0.35rem;
+  flex-shrink: 0;
 }
 
 .mockup-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
 }
 
@@ -1115,36 +1124,39 @@
 }
 
 .mockup-dot.yellow {
-  background-color: #60A5FA;
+  background-color: #9333ea;
 }
 
 .mockup-dot.green {
-  background-color: #38A5FF;
+  background-color: #be185d;
 }
 
 .mockup-url-pill {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-secondary);
   background-color: var(--ice-white);
   border: 1px solid var(--border-color);
-  padding: 0.25rem 0.65rem;
+  padding: 0.2rem 0.55rem;
   border-radius: var(--radius-sm);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .mockup-floating-pill-bottom {
-  margin-top: 0.85rem;
-  padding-top: 0.65rem;
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
   border-top: 1px solid var(--border-color);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--deep-royal-blue);
+  line-height: 1.35;
 }
 
 /* WordPress Mockup */
 .wp-dual-pane {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.55rem;
 }
 
 .wp-code-box {
@@ -1152,10 +1164,10 @@
   color: var(--color-heading);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 0.9rem;
+  padding: 0.7rem 0.8rem;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  line-height: 1.62;
+  font-size: 0.71rem;
+  line-height: 1.48;
 }
 
 .wp-code-comment {
@@ -1167,22 +1179,22 @@
 }
 
 .wp-code-success {
-  color: #93C5FD;
+  color: #a21caf;
 }
 
 .wp-block-card {
   background-color: var(--ice-white);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 0.75rem;
+  padding: 0.6rem 0.75rem;
 }
 
 .wp-block-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
-  font-size: 0.8rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
@@ -1195,22 +1207,22 @@
 /* E-commerce Mockup */
 .ecom-product-card {
   display: flex;
-  gap: 0.85rem;
-  padding: 0.85rem;
+  gap: 0.7rem;
+  padding: 0.65rem 0.75rem;
   background-color: var(--ice-white);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.6rem;
 }
 
 .ecom-product-thumb {
-  width: 64px;
-  height: 64px;
+  width: 54px;
+  height: 54px;
   border-radius: var(--radius-sm);
   background-color: var(--light-blue-bg);
   display: grid;
   place-items: center;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   flex-shrink: 0;
 }
 
@@ -1251,11 +1263,11 @@
 
 .ecom-btn-cart {
   width: 100%;
-  padding: 0.55rem 0.9rem;
+  padding: 0.45rem 0.8rem;
   background-color: var(--color-primary);
   color: #FFFFFF;
   border-radius: var(--radius-sm);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   transition: background-color var(--t-fast);
 }
@@ -1265,7 +1277,7 @@
 }
 
 .ecom-conversion-meter {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.55rem;
 }
 
 .meter-header {
@@ -1308,14 +1320,14 @@
 .saas-roles-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 0.85rem;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
 }
 
 .saas-role-chip {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.28rem 0.65rem;
+  padding: 0.22rem 0.58rem;
   border-radius: var(--radius-pill);
   background-color: var(--light-blue-bg);
   color: var(--text-primary);
@@ -1329,14 +1341,14 @@
 .saas-grid-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .saas-stat-card {
   background-color: var(--ice-white);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 0.7rem;
+  padding: 0.55rem 0.6rem;
 }
 
 .saas-stat-lbl {
@@ -1357,13 +1369,13 @@
 .speed-split-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
+  gap: 0.55rem;
 }
 
 .speed-box-before,
 .speed-box-after {
   border-radius: var(--radius-md);
-  padding: 0.85rem;
+  padding: 0.65rem 0.75rem;
   border: 1px solid var(--border-color);
 }
 
@@ -1559,7 +1571,7 @@
 
 .pillar-card:hover,
 .capability-card:hover {
-  border-color: rgba(140, 175, 210, 0.38);
+  border-color: rgba(190, 24, 93, 0.38);
   box-shadow: 0 14px 28px -10px rgba(8, 13, 22, 0.70), 0 0 0 1px rgba(71, 127, 192, 0.20);
   transform: translateY(-2px);
 }
@@ -1606,13 +1618,13 @@
 }
 
 .service-case-study-card {
-  background-color: var(--pure-white);
-  border: 1px solid var(--accent-primary-border);
-  border-left: 4px solid var(--primary-blue);
+  background: linear-gradient(145deg, #fdf6fa 0%, #fdf2f8 62%, #fae8ff 100%);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--emerald);
   border-radius: var(--radius-xl);
   padding: 2.25rem;
   margin-top: 0;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .case-study-badge {
@@ -1681,8 +1693,8 @@
 }
 
 .deliverable-item {
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(155deg, #FFFFFF 0%, #fdf6fa 65%, #fdf2f8 100%);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.35rem;
   display: flex;
@@ -1751,14 +1763,14 @@
 }
 
 .blog-card {
-  background-color: var(--pure-white);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(155deg, #FFFFFF 0%, #fdf6fa 65%, #fdf2f8 100%);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   padding-bottom: 1.35rem;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
   transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
 }
 
@@ -1925,7 +1937,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0866E8 0%, #064DB5 100%);
+  background: linear-gradient(135deg, #be185d 0%, #9333ea 100%);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-weight: 800;
@@ -2179,4 +2191,95 @@
   grid-template-columns: 0.95fr 1.15fr;
   gap: 2.25rem;
   align-items: flex-start;
+}
+
+/* ==========================================================================
+  background-color: #FFFFFF;
+  border: 1px solid rgba(190, 24, 93, 0.18);
+  border-radius: 12px;
+  padding: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll-wrapper thead th {
+  background-color: #fdf2f8;
+  color: #2e1026;
+  border-bottom: 1px solid rgba(190, 24, 93, 0.18);
+}
+
+.table-scroll-wrapper tbody td,
+.table-scroll-wrapper tbody th {
+  color: #6b4661;
+  border-bottom: 1px solid rgba(190, 24, 93, 0.18);
+}
+
+/* Phase 2 & 4: Service Pages Eyebrows, Badges & Text Contrast */
+.service-hero .section-eyebrow,
+.service-detail-card .badge,
+.service-hub-card .badge,
+.wp-block-card .badge,
+.capability-card .badge {
+  background-color: #fce7f3;
+  color: #be185d;
+  border: 1px solid rgba(190, 24, 93, 0.18);
+}
+
+/* Phase 7: Contact Page Information Cards (.channel-card) Left Alignment */
+.channel-card {
+  justify-content: flex-start;
+  text-align: left;
+  background-color: #fdf2f8;
+  border: 1px solid rgba(190, 24, 93, 0.18);
+}
+
+.channel-card .channel-icon {
+  background-color: #fce7f3;
+  color: #be185d;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Deep Forest (#203D32) IDE Code-Editor Styling for .terminal-window & .wp-code-box */
+.terminal-window,
+.wp-code-box {
+  background-color: #203D32;
+  color: #fdf6fa;
+  border: 1px solid rgba(220, 231, 220, 0.20);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  overflow-x: auto;
+}
+
+.wp-code-box {
+  padding: 1.15rem 1.35rem;
+  line-height: 1.7;
+  font-size: 0.84rem;
+}
+
+.wp-code-box .wp-code-comment {
+  color: #7C92B5;
+}
+
+.wp-code-box .wp-code-cmd {
+  color: #be185d;
+  font-weight: 700;
+}
+
+.wp-code-box .wp-code-success {
+  color: #BFDBFE;
+}
+
+/* E-commerce Final CTA — Match Service Page .container + .contact-hero-banner */
+.ecommerce-final-cta-section.section-alt {
+  background-color: var(--color-section);
+}
+
+.ecommerce-final-cta-section > .container {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0 1.5rem;
 }

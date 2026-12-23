@@ -1,0 +1,393 @@
+/* ==========================================================================
+   ROSE PLUM SECTION-WISE AMBIENT BACKGROUND SYSTEM (100% SECTION COVERAGE)
+   Inspired by BusinessDoctor's alternating section-wise architecture:
+   1. Hero (--hero): Diagonal light wash + subtle light beam + frosted sphere + micro-dots
+   2. Shapes (--shapes): Frosted 3D-lit translucent corner spheres (radial highlight + rim)
+   3. Tint (--tint): Multi-stop corner radial glows + soft blurred corner halos
+   4. Particles (--particles): Dual-tone micro-dot matrix + soft corner circle
+   5. Waves (--waves): Broad translucent pastel wave-ribbon + corner sphere
+   6. Final CTA (--cta): Dedicated glowing blush & lavender corner orbs
+   7. Quiet (--quiet): Restrained dual corner glow for blog article prose
+   - Light Pastel Palette Only: #FDF6FA, #F4C7D9, #DDA8BE, #C9A5C8, #D8C8EB, #FCE7F3
+   - Zero curved line strokes / contour lines / orbital strokes
+   - Applies to EVERY <section> outside footer.site-footer; pointer-events: none; z-index: 0
+   ========================================================================== */
+
+section:not(footer.site-footer section) {
+  position: relative;
+  overflow-x: clip;
+}
+
+section:not(footer.site-footer section) > *:not(.rp-ambient-wash) {
+  position: relative;
+  z-index: 1;
+}
+
+.rp-ambient-wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0 !important;
+  overflow: hidden;
+}
+
+.rp-wash-layer,
+.rp-abs {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-play-state: paused;
+}
+
+.is-ambient-active .rp-wash-layer,
+.is-ambient-active .rp-abs {
+  animation-play-state: running;
+}
+
+.rp-wash-layer {
+  inset: -6%;
+  filter: blur(44px);
+}
+
+/* --------------------------------------------------------------------------
+   MODE WASHES (A/B/C/D + HERO + CTA + QUIET)
+   -------------------------------------------------------------------------- */
+.rp-ambient-wash--hero .rp-wash-layer-1 {
+  opacity: 0.40;
+  background: linear-gradient(125deg, rgba(253, 246, 250, 0.18) 34%, rgba(252, 231, 243, 0.72) 70%, rgba(216, 200, 235, 0.60) 100%);
+}
+
+.rp-ambient-wash--hero .rp-wash-layer-2 {
+  opacity: 0.34;
+  background: radial-gradient(58% 54% at 82% 24%, #F4C7D9 0%, rgba(216, 200, 235, 0.42) 50%, transparent 76%);
+  animation: rpAmbientDriftA 25s ease-in-out infinite alternate;
+}
+
+.rp-ambient-wash--a .rp-wash-layer-1 {
+  opacity: 0.34;
+  background: radial-gradient(62% 56% at 10% 10%, #F4C7D9 0%, rgba(252, 231, 243, 0.48) 46%, transparent 76%);
+  animation: rpAmbientDriftA 24s ease-in-out infinite alternate;
+}
+
+.rp-ambient-wash--a .rp-wash-layer-2 {
+  opacity: 0.32;
+  background: radial-gradient(60% 54% at 90% 90%, #D8C8EB 0%, rgba(216, 200, 235, 0.44) 48%, transparent 76%);
+  animation: rpAmbientDriftB 28s ease-in-out 1.5s infinite alternate-reverse;
+}
+
+.rp-ambient-wash--b .rp-wash-layer-1 {
+  opacity: 0.33;
+  background: radial-gradient(62% 54% at 14% 20%, #C9A5C8 0%, rgba(201, 165, 200, 0.42) 46%, transparent 75%);
+  animation: rpAmbientDriftB 23s ease-in-out infinite alternate;
+}
+
+.rp-ambient-wash--b .rp-wash-layer-2 {
+  opacity: 0.33;
+  background: radial-gradient(58% 52% at 84% 78%, #DDA8BE 0%, rgba(221, 168, 190, 0.42) 46%, transparent 75%);
+  animation: rpAmbientDriftA 27s ease-in-out 2s infinite alternate-reverse;
+}
+
+.rp-ambient-wash--c .rp-wash-layer-1 {
+  opacity: 0.32;
+  background: radial-gradient(66% 56% at 52% 48%, #D8C8EB 0%, rgba(216, 200, 235, 0.38) 50%, transparent 78%);
+  animation: rpAmbientDriftA 25s ease-in-out infinite alternate;
+}
+
+.rp-ambient-wash--c .rp-wash-layer-2 {
+  opacity: 0.31;
+  background: radial-gradient(56% 50% at 22% 18%, #F4C7D9 0%, rgba(244, 199, 217, 0.38) 46%, transparent 74%);
+  animation: rpAmbientDriftB 29s ease-in-out 1s infinite alternate-reverse;
+}
+
+.rp-ambient-wash--d .rp-wash-layer-1 {
+  opacity: 0.33;
+  background: radial-gradient(62% 54% at 78% 82%, #DDA8BE 0%, rgba(221, 168, 190, 0.42) 46%, transparent 76%);
+  animation: rpAmbientDriftB 22s ease-in-out infinite alternate;
+}
+
+.rp-ambient-wash--d .rp-wash-layer-2 {
+  opacity: 0.31;
+  background: radial-gradient(58% 50% at 24% 24%, #C9A5C8 0%, rgba(252, 231, 243, 0.40) 48%, transparent 76%);
+  animation: rpAmbientDriftA 26s ease-in-out 1.8s infinite alternate-reverse;
+}
+
+/* Final CTA Dedicated Soft Blush + Lavender Wash */
+.rp-ambient-wash--cta .rp-wash-layer-1 {
+  opacity: 0.46;
+  background: radial-gradient(60% 60% at 10% 16%, #F4C7D9 0%, rgba(252, 231, 243, 0.65) 48%, transparent 78%);
+  animation: rpAmbientDriftA 24s ease-in-out infinite alternate;
+}
+
+.rp-ambient-wash--cta .rp-wash-layer-2 {
+  opacity: 0.44;
+  background: radial-gradient(60% 60% at 90% 84%, #D8C8EB 0%, rgba(201, 165, 200, 0.56) 48%, transparent 78%);
+  animation: rpAmbientDriftB 26s ease-in-out 1s infinite alternate-reverse;
+}
+
+/* Blog Articles: Restrained Reading Comfort */
+.rp-ambient-wash--quiet .rp-wash-layer-1 {
+  opacity: 0.20;
+  background: radial-gradient(52% 48% at 90% 16%, #F4C7D9 0%, transparent 72%);
+  animation: none;
+}
+
+.rp-ambient-wash--quiet .rp-wash-layer-2 {
+  opacity: 0.19;
+  background: radial-gradient(52% 48% at 10% 84%, #D8C8EB 0%, transparent 72%);
+  animation: none;
+}
+
+/* --------------------------------------------------------------------------
+   BUSINESSDOCTOR-INSPIRED DECORATIVE ELEMENTS (ROSE PLUM ADAPTATION)
+   -------------------------------------------------------------------------- */
+
+/* 1. Frosted 3D-Lit Translucent Spheres (inspired by .bg-ambient-shapes) */
+.rp-abs--sphere-tl {
+  top: 4%;
+  left: -4%;
+  width: clamp(220px, 24vw, 350px);
+  height: clamp(220px, 24vw, 350px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.84) 0%, rgba(244, 199, 217, 0.34) 54%, rgba(216, 200, 235, 0.24) 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.78), 0 12px 32px rgba(201, 165, 200, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  animation: rpCircleDriftA 26s ease-in-out infinite alternate;
+}
+
+.rp-abs--sphere-br {
+  bottom: 4%;
+  right: -3%;
+  width: clamp(240px, 26vw, 380px);
+  height: clamp(240px, 26vw, 380px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 35%, rgba(255, 255, 255, 0.80) 0%, rgba(216, 200, 235, 0.34) 55%, rgba(221, 168, 190, 0.24) 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.74), 0 12px 32px rgba(216, 200, 235, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  animation: rpCircleDriftB 28s ease-in-out infinite alternate;
+}
+
+.rp-abs--sphere-tr {
+  top: 6%;
+  right: -3%;
+  width: clamp(200px, 21vw, 310px);
+  height: clamp(200px, 21vw, 310px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.80) 0%, rgba(252, 231, 243, 0.40) 56%, rgba(201, 165, 200, 0.24) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  animation: rpCircleDriftB 27s ease-in-out infinite alternate;
+}
+
+/* 2. Soft Radial Corner Halos (inspired by .section-tint ::before/::after) */
+.rp-abs--halo-tl {
+  top: -6%;
+  left: -5%;
+  width: clamp(280px, 32vw, 480px);
+  height: clamp(280px, 32vw, 480px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 199, 217, 0.44) 0%, rgba(252, 231, 243, 0.24) 48%, transparent 74%);
+  animation: rpCircleDriftA 25s ease-in-out infinite alternate;
+}
+
+.rp-abs--halo-br {
+  bottom: -6%;
+  right: -5%;
+  width: clamp(300px, 33vw, 500px);
+  height: clamp(300px, 33vw, 500px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216, 200, 235, 0.44) 0%, rgba(201, 165, 200, 0.22) 48%, transparent 74%);
+  animation: rpCircleDriftB 27s ease-in-out infinite alternate;
+}
+
+/* 3. Supporting Layered Smaller Circles */
+.rp-abs--circle-sm-1 {
+  top: 12%;
+  left: 6%;
+  width: clamp(95px, 10.5vw, 155px);
+  height: clamp(95px, 10.5vw, 155px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 42%, rgba(255, 255, 255, 0.78) 0%, rgba(244, 199, 217, 0.36) 58%, transparent 78%);
+}
+
+.rp-abs--circle-sm-2 {
+  bottom: 12%;
+  right: 7%;
+  width: clamp(105px, 11.5vw, 170px);
+  height: clamp(105px, 11.5vw, 170px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 48% 48%, rgba(255, 255, 255, 0.74) 0%, rgba(216, 200, 235, 0.38) 58%, transparent 78%);
+}
+
+.rp-abs--circle-sm-3 {
+  top: 14%;
+  right: 10%;
+  width: clamp(86px, 9.5vw, 136px);
+  height: clamp(86px, 9.5vw, 136px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(221, 168, 190, 0.36) 0%, rgba(252, 231, 243, 0.24) 60%, transparent 80%);
+}
+
+/* 4. Hero Diagonal Light-Beam Sweep (inspired by .hero-atmosphere) */
+.rp-abs--beam {
+  top: -18%;
+  right: 8%;
+  width: clamp(320px, 42vw, 620px);
+  height: 135%;
+  background: linear-gradient(125deg, transparent 15%, rgba(255, 255, 255, 0.46) 48%, rgba(252, 231, 243, 0.28) 68%, transparent 90%);
+  transform: rotate(14deg);
+}
+
+/* 5. Dual-Tone Micro-Dot Particle Matrix (inspired by .bg-ambient-particles) */
+.rp-abs--particles {
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(221, 168, 190, 0.48) 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgba(201, 165, 200, 0.40) 1.35px, transparent 2.5px);
+  background-size: 36px 36px, 52px 52px;
+  background-position: 0 0, 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, #000 35%, transparent 95%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, #000 35%, transparent 95%);
+}
+
+.rp-abs--dots-bl {
+  bottom: 8%;
+  left: 3%;
+  width: clamp(140px, 18vw, 230px);
+  height: clamp(95px, 12vw, 155px);
+  background-image: radial-gradient(circle, rgba(221, 168, 190, 0.44) 1.6px, transparent 2.4px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 14%, transparent 74%);
+  mask-image: radial-gradient(ellipse at center, #000 14%, transparent 74%);
+}
+
+/* 6. Broad Translucent Wave & Diagonal Ribbon (inspired by .ambient-wave-layer) */
+.rp-abs--wave {
+  inset: auto 0 0 0;
+  height: clamp(140px, 26%, 240px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240' preserveAspectRatio='none'%3E%3Cpath fill='%23F4C7D9' fill-opacity='0.34' d='M0,145C280,80,540,115,820,160C1080,202,1280,170,1440,110L1440,240L0,240Z'/%3E%3Cpath fill='%23D8C8EB' fill-opacity='0.28' d='M0,182C320,128,620,208,960,152C1180,116,1330,146,1440,172L1440,240L0,240Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, transparent 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, transparent 100%);
+  animation: rpWaveFloat 26s ease-in-out infinite alternate;
+}
+
+.rp-abs--ribbon {
+  top: 12%;
+  left: -12%;
+  width: 124%;
+  height: clamp(120px, 16vw, 200px);
+  border-radius: 999px;
+  background: linear-gradient(108deg, rgba(255, 255, 255, 0.50) 0%, rgba(252, 231, 243, 0.48) 38%, rgba(216, 200, 235, 0.34) 76%, transparent 100%);
+  transform: rotate(-3.2deg);
+  animation: rpRibbonDrift 28s ease-in-out infinite alternate;
+}
+
+/* 7. Final CTA Dedicated Glowing Corner Orbs (inspired by .banner-orb & .banner-orb-lavender) */
+.rp-abs--cta-orb-tl {
+  top: -8%;
+  left: -3%;
+  width: clamp(260px, 30vw, 440px);
+  height: clamp(260px, 30vw, 440px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 46% 46%, rgba(244, 199, 217, 0.56) 0%, rgba(252, 231, 243, 0.36) 52%, transparent 76%);
+  animation: rpCircleDriftA 24s ease-in-out infinite alternate;
+}
+
+.rp-abs--cta-orb-br {
+  bottom: -8%;
+  right: -3%;
+  width: clamp(280px, 32vw, 460px);
+  height: clamp(280px, 32vw, 460px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 54% 54%, rgba(216, 200, 235, 0.56) 0%, rgba(201, 165, 200, 0.34) 52%, transparent 76%);
+  animation: rpCircleDriftB 25s ease-in-out infinite alternate;
+}
+
+/* Blog Articles: Very Restrained Corner Halo */
+.rp-ambient-wash--quiet .rp-abs--halo-br {
+  opacity: 0.48;
+  animation: none;
+}
+
+/* --------------------------------------------------------------------------
+   KEYFRAMES
+   -------------------------------------------------------------------------- */
+@keyframes rpAmbientDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, -1.5%, 0) scale(1.03); }
+  100% { transform: translate3d(-1.5%, 2%, 0) scale(1.01); }
+}
+
+@keyframes rpAmbientDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1.01); }
+  50% { transform: translate3d(-2%, 1.5%, 0) scale(1.04); }
+  100% { transform: translate3d(1.5%, -2%, 0) scale(1); }
+}
+
+@keyframes rpCircleDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(10px, -8px, 0) scale(1.04); }
+}
+
+@keyframes rpCircleDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1.02); }
+  100% { transform: translate3d(-10px, 8px, 0) scale(0.98); }
+}
+
+@keyframes rpWaveFloat {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-14px, 5px, 0); }
+}
+
+@keyframes rpRibbonDrift {
+  0% { transform: rotate(-3.2deg) translate3d(0, 0, 0); }
+  100% { transform: rotate(-2deg) translate3d(14px, -8px, 0); }
+}
+
+/* Responsive & Reduced Motion */
+@media (max-width: 1024px) {
+  .rp-abs--circle-sm-3,
+  .rp-abs--dots-bl,
+  .rp-abs--beam {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .rp-wash-layer {
+    filter: blur(28px);
+  }
+
+  .rp-abs--ribbon,
+  .rp-abs--circle-sm-2 {
+    display: none;
+  }
+
+  .rp-abs--sphere-tl,
+  .rp-abs--sphere-br,
+  .rp-abs--sphere-tr,
+  .rp-abs--halo-tl,
+  .rp-abs--halo-br,
+  .rp-abs--cta-orb-tl,
+  .rp-abs--cta-orb-br {
+    width: 210px;
+    height: 210px;
+    animation: none;
+  }
+
+  .rp-abs--wave {
+    height: 105px;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-wash-layer,
+  .rp-abs,
+  .is-ambient-active .rp-wash-layer,
+  .is-ambient-active .rp-abs {
+    animation: none !important;
+    transform: none !important;
+  }
+}

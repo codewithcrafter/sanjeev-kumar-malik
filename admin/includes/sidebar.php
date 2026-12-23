@@ -4,6 +4,16 @@ declare(strict_types=1);
 $activeNav = $activeNav ?? 'dashboard';
 $isBlogs = str_starts_with($activeNav, 'blogs');
 $isLeads = str_starts_with($activeNav, 'leads');
+
+$unreadLeadCount = 0;
+if (isset($pdo) && $pdo instanceof PDO) {
+    try {
+        $unreadLeadCount = (int) $pdo->query('SELECT COUNT(*) FROM leads WHERE is_read = 0')->fetchColumn();
+    } catch (Throwable $ex) {
+        $unreadLeadCount = 0;
+    }
+}
+$unreadBadgeText = $unreadLeadCount > 99 ? '99+' : (string) $unreadLeadCount;
 ?>
 <aside class="admin-sidebar" id="adminSidebar">
   <div class="admin-brand">
@@ -27,6 +37,7 @@ $isLeads = str_starts_with($activeNav, 'leads');
     <a href="/admin/leads/index.php" class="admin-nav-link <?= $isLeads ? 'active' : '' ?>">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span class="admin-nav-label">Leads Management</span>
+      <span class="admin-nav-badge" id="leadsUnreadBadge" <?= $unreadLeadCount <= 0 ? 'hidden' : '' ?> aria-label="<?= (int) $unreadLeadCount ?> unread leads"><?= e($unreadBadgeText) ?></span>
     </a>
   </nav>
 

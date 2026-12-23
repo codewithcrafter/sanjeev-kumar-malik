@@ -175,7 +175,33 @@ require __DIR__ . '/../includes/header.php';
               <td><code><?= e($lead['form_type']) ?></code></td>
               <td><?= e(date('d M Y, H:i', strtotime($lead['created_at']))) ?></td>
               <td><span class="badge badge-<?= e($lead['status']) ?>"><?= e($lead['status']) ?></span></td>
-              <td><a href="/admin/leads/view.php?id=<?= (int) $lead['id'] ?>" class="admin-btn-ghost admin-btn-sm">View</a></td>
+              <td>
+                <?php $returnTo = $_SERVER['REQUEST_URI'] ?? '/admin/leads/index.php'; ?>
+                <div class="admin-actions-row">
+                  <a href="/admin/leads/view.php?id=<?= (int) $lead['id'] ?>" class="admin-btn-ghost admin-btn-sm">View</a>
+                  <form method="post"
+                        action="/admin/leads/delete.php"
+                        class="admin-action-form"
+                        data-confirm="Are you sure you want to delete this lead? This action cannot be undone."
+                        data-confirm-btn="Delete Lead">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="id" value="<?= (int) $lead['id'] ?>">
+                    <input type="hidden" name="return_to" value="<?= e($returnTo) ?>">
+                    <button type="submit"
+                            class="admin-action-icon admin-action-icon--danger"
+                            title="Delete Lead"
+                            aria-label="Delete Lead">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        <path d="M10 11v6"/>
+                        <path d="M14 11v6"/>
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                      </svg>
+                    </button>
+                  </form>
+                </div>
+              </td>
             </tr>
           <?php endforeach; ?>
         </tbody>

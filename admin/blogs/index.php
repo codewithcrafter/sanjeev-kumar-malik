@@ -38,7 +38,7 @@ $countStmt->execute($params);
 $totalRows = (int) $countStmt->fetchColumn();
 $totalPages = max(1, (int) ceil($totalRows / $perPage));
 
-$sql = "SELECT b.id, b.title, b.slug, b.status, b.featured_image, b.author_name, b.created_at, b.updated_at, b.published_at,
+$sql = "SELECT b.id, b.title, b.slug, b.status, b.is_featured, b.featured_image, b.author_name, b.created_at, b.updated_at, b.published_at,
                c.name AS category_name
         FROM blogs b
         LEFT JOIN blog_categories c ON c.id = b.category_id
@@ -137,16 +137,82 @@ require __DIR__ . '/../includes/header.php';
               <td><?= e(date('d M Y', strtotime($updDate))) ?></td>
               <td><span class="badge badge-<?= e($b['status']) ?>"><?= e($b['status']) ?></span></td>
               <td>
-                <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-                  <a href="/admin/blogs/edit.php?id=<?= (int) $b['id'] ?>&preview=1" class="admin-btn-ghost admin-btn-sm">Preview</a>
+                <?php $isFeat = (int) ($b['is_featured'] ?? 0) === 1; ?>
+                <?php $returnTo = $_SERVER['REQUEST_URI'] ?? '/admin/blogs/index.php'; ?>
+                <div class="admin-actions-row">
+                  <a href="/admin/blogs/edit.php?id=<?= (int) $b['id'] ?>&preview=1"
+                     class="admin-action-icon"
+                     title="Preview Article"
+                     aria-label="Preview <?= e($b['title']) ?>">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </a>
                   <?php if ($b['status'] === 'published'): ?>
-                    <a href="/blogs/<?= e($b['slug']) ?>" target="_blank" rel="noopener" class="admin-btn-ghost admin-btn-sm">Live ↗</a>
+                    <a href="/blogs/<?= e($b['slug']) ?>"
+                       target="_blank"
+                       rel="noopener"
+                       class="admin-action-icon"
+                       title="View Live Page"
+                       aria-label="View Live Page for <?= e($b['title']) ?>">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                      </svg>
+                    </a>
                   <?php endif; ?>
-                  <a href="/admin/blogs/edit.php?id=<?= (int) $b['id'] ?>" class="admin-btn-ghost admin-btn-sm">Edit</a>
-                  <form method="post" action="/admin/blogs/delete.php" data-confirm="Delete '<?= e($b['title']) ?>' permanently?" style="display:inline;">
+                  <a href="/admin/blogs/edit.php?id=<?= (int) $b['id'] ?>"
+                     class="admin-action-icon"
+                     title="Edit Article"
+                     aria-label="Edit <?= e($b['title']) ?>">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20h9"/>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                    </svg>
+                  </a>
+                  <?php if ($b['status'] === 'published'): ?>
+                    <form method="post" action="/admin/blogs/toggle-featured.php" class="admin-action-form">
+                      <?= csrf_field() ?>
+                      <input type="hidden" name="id" value="<?= (int) $b['id'] ?>">
+                      <input type="hidden" name="featured" value="<?= $isFeat ? '0' : '1' ?>">
+                      <input type="hidden" name="return_to" value="<?= e($returnTo) ?>">
+                      <button type="submit"
+                              class="admin-action-icon admin-action-icon--star <?= $isFeat ? 'is-active' : '' ?>"
+                              title="<?= $isFeat ? 'Remove Featured Status' : 'Mark as Featured Article' ?>"
+                              aria-label="<?= $isFeat ? 'Remove Featured Status for ' : 'Mark as Featured Article: ' ?><?= e($b['title']) ?>">
+                        <svg viewBox="0 0 24 24" fill="<?= $isFeat ? 'currentColor' : 'none' ?>" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                      </button>
+                    </form>
+                  <?php else: ?>
+                    <button type="button"
+                            class="admin-action-icon admin-action-icon--disabled"
+                            disabled
+                            title="Publish this blog to feature it"
+                            aria-label="Publish this blog to feature it">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                      </svg>
+                    </button>
+                  <?php endif; ?>
+                  <form method="post" action="/admin/blogs/delete.php" data-confirm="Delete '<?= e($b['title']) ?>' permanently?" class="admin-action-form">
                     <?= csrf_field() ?>
                     <input type="hidden" name="id" value="<?= (int) $b['id'] ?>">
-                    <button type="submit" class="admin-btn-danger admin-btn-sm">Delete</button>
+                    <button type="submit"
+                            class="admin-action-icon admin-action-icon--danger"
+                            title="Delete Article"
+                            aria-label="Delete <?= e($b['title']) ?>">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        <path d="M10 11v6"/>
+                        <path d="M14 11v6"/>
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                      </svg>
+                    </button>
                   </form>
                 </div>
               </td>
@@ -170,5 +236,24 @@ require __DIR__ . '/../includes/header.php';
     </div>
   <?php endif; ?>
 </div>
+
+<script>
+(function () {
+  var key = 'adm_blogs_scroll_y';
+  try {
+    var savedY = sessionStorage.getItem(key);
+    if (savedY !== null) {
+      sessionStorage.removeItem(key);
+      var y = parseInt(savedY, 10);
+      if (!isNaN(y) && y > 0) window.scrollTo(0, y);
+    }
+    document.querySelectorAll('form[action="/admin/blogs/toggle-featured.php"]').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        sessionStorage.setItem(key, String(window.scrollY || 0));
+      });
+    });
+  } catch (e) {}
+})();
+</script>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

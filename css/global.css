@@ -1,10 +1,17 @@
 /* ==========================================================================
    GLOBAL LAYOUT, TYPOGRAPHY & SECTION RHYTHM
    ========================================================================== */
+@import url('/css/ambient.css');
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-body);
+  background: var(--grad-content);
+}
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  color: var(--text-primary);
+  color: var(--text-heading);
 }
 
 .container {
@@ -24,16 +31,24 @@ h1, h2, h3, h4, h5, h6 {
 .section {
   padding-block: var(--section-py);
   position: relative;
+  background: var(--grad-content);
+  overflow-x: clip;
+}
+
+.section > .container,
+.section > .container-narrow {
+  position: relative;
+  z-index: 1;
 }
 
 .section-alt {
-  background-color: var(--color-section);
+  background: var(--grad-service);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
 }
 
 .section-tinted {
-  background-color: var(--bg-surface-subtle);
+  background: var(--grad-gallery);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
 }
@@ -54,14 +69,14 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-label);
+  font-size: 0.76rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--deep-royal-blue);
-  background: var(--light-blue-bg);
-  border: 1px solid var(--accent-primary-border);
+  color: var(--accent-1);
+  background: linear-gradient(120deg, #FCE7F3 0%, #F3E8FF 100%);
+  border: 1px solid var(--border-color);
   padding: 0.35rem 0.9rem;
   border-radius: var(--radius-pill);
   margin-bottom: 0.9rem;
@@ -142,10 +157,10 @@ h1, h2, h3, h4, h5, h6 {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--accent-blue);
+  background-color: var(--accent-1);
   display: inline-block;
   flex-shrink: 0;
-  box-shadow: 0 0 0 3px rgba(56, 165, 255, 0.28);
+  box-shadow: 0 0 0 3px rgba(190, 24, 93, 0.22);
 }
 
 /* Buttons */
@@ -166,38 +181,43 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-primary {
-  background: var(--grad-cta);
+  background: var(--grad-btn-primary);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: var(--shadow-primary);
 }
 
 .btn-primary:hover {
-  background: var(--grad-cta-hover);
+  background: var(--grad-btn-primary-hover);
   color: #FFFFFF;
-  filter: brightness(1.05);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -6px rgba(57, 116, 184, 0.45);
+  box-shadow: var(--shadow-glow);
 }
 
 .btn-primary:focus-visible,
 .btn-secondary:focus-visible,
-.btn-whatsapp-outline:focus-visible {
-  outline: 2px solid var(--accent-blue);
+.btn-whatsapp-outline:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--border-focus);
   outline-offset: 2px;
+  box-shadow: var(--focus-ring);
 }
 
 .btn-secondary {
-  background-color: rgba(32, 45, 60, 0.55);
-  color: var(--color-heading);
-  border: 1px solid rgba(150, 175, 205, 0.24);
+  background: var(--grad-btn-secondary);
+  color: var(--text-heading);
+  border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-xs);
 }
 
 .btn-secondary:hover {
-  border-color: var(--color-primary);
-  color: #FFFFFF;
-  background-color: var(--color-card);
+  border-color: var(--accent-1);
+  color: var(--accent-1);
+  background: linear-gradient(135deg, #FCE7F3 0%, #F3E8FF 100%);
   transform: translateY(-1px);
 }
 

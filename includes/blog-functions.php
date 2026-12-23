@@ -176,6 +176,12 @@ function get_published_blogs_filtered(PDO $pdo, array $opts = []): array
     $where = ['b.status = "published"'];
     $params = [];
 
+    $excludeId = (int) ($opts['exclude_id'] ?? 0);
+    if ($excludeId > 0) {
+        $where[] = 'b.id <> :exclude_id';
+        $params[':exclude_id'] = $excludeId;
+    }
+
     if ($tag !== '') {
         $joins .= ' INNER JOIN blog_tag_relations tr ON tr.blog_id = b.id INNER JOIN blog_tags bt ON bt.id = tr.tag_id';
         $where[] = '(LOWER(bt.name) = LOWER(:tag_name) OR bt.slug = :tag_slug)';
@@ -213,7 +219,7 @@ function get_published_blogs_filtered(PDO $pdo, array $opts = []): array
 
     $stmt = $pdo->prepare($sql);
     foreach ($params as $k => $v) {
-        $stmt->bindValue($k, $v, PDO::PARAM_STR);
+        $stmt->bindValue($k, $v, $k === ':exclude_id' ? PDO::PARAM_INT : PDO::PARAM_STR);
     }
     $stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
     $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
@@ -225,4 +231,72 @@ function get_published_blogs_filtered(PDO $pdo, array $opts = []): array
         'total_pages' => $totalPages,
         'page' => $page,
     ];
+}
+
+/**
+ * Fetch the single published featured blog (if any).
+ *
+ * @return array<string, mixed>|null
+ */
+function get_featured_blog(PDO $pdo): ?array
+{
+    $sql = "SELECT b.id, b.title, b.slug, b.excerpt, b.content, b.featured_image, b.author_name,
+                   b.published_at, b.created_at,
+                   c.name AS category_name, c.slug AS category_slug
+            FROM blogs b
+            LEFT JOIN blog_categories c ON c.id = b.category_id
+            WHERE b.status = 'published' AND b.is_featured = 1
+            ORDER BY COALESCE(b.published_at, b.created_at) DESC, b.id DESC
+            LIMIT 1";
+
+    $row = $pdo->query($sql)->fetch();
+    return $row ?: null;
+}
+
+/**
+ * Mark or unmark a blog as the single featured blog.
+ * Automatically unfeatures any previously featured blog inside a transaction.
+ *
+ * @return array{ok:bool, message:string}
+ */
+function set_featured_blog(PDO $pdo, int $blogId, bool $featured): array
+{
+    if ($blogId <= 0) {
+        return ['ok' => false, 'message' => 'Invalid blog ID.'];
+    }
+
+    $check = $pdo->prepare('SELECT id, title, status FROM blogs WHERE id = :id LIMIT 1');
+    $check->execute([':id' => $blogId]);
+    $row = $check->fetch();
+    if (!$row) {
+        return ['ok' => false, 'message' => 'Blog article not found.'];
+    }
+
+    if ($featured && ($row['status'] ?? '') !== 'published') {
+        return ['ok' => false, 'message' => 'Only published blogs can be marked as featured.'];
+    }
+
+    try {
+        $pdo->beginTransaction();
+        if ($featured) {
+            $pdo->exec('UPDATE blogs SET is_featured = 0, updated_at = updated_at WHERE is_featured = 1');
+            $upd = $pdo->prepare('UPDATE blogs SET is_featured = 1, updated_at = updated_at WHERE id = :id');
+            $upd->execute([':id' => $blogId]);
+        } else {
+            $upd = $pdo->prepare('UPDATE blogs SET is_featured = 0, updated_at = updated_at WHERE id = :id');
+            $upd->execute([':id' => $blogId]);
+        }
+        $pdo->commit();
+        return [
+            'ok' => true,
+            'message' => $featured
+                ? '"' . $row['title'] . '" is now the featured article.'
+                : 'Featured status removed from "' . $row['title'] . '".',
+        ];
+    } catch (Throwable $ex) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        return ['ok' => false, 'message' => 'Failed to update featured status.'];
+    }
 }

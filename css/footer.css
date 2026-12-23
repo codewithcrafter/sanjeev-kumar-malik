@@ -1,13 +1,20 @@
 /* ==========================================================================
-   FOOTER & FLOATING CONTACT WIDGET — MIDNIGHT NAVY IDENTITY
+   FOOTER & FLOATING CONTACT WIDGET — LIGHT ROSE PLUM + DARK PLUM STRIP
    ========================================================================== */
 
 .site-footer {
-  background-color: #0D1117;
-  color: var(--color-body);
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(135deg, #FDF2F8 0%, #FAE8F3 100%);
+  color: #6B4661;
   padding-top: 4.5rem;
-  padding-bottom: 2.25rem;
-  border-top: 2px solid var(--color-primary);
+  padding-bottom: 0;
+  border-top: 1px solid rgba(190, 24, 93, 0.16);
+}
+
+.site-footer > * {
+  position: relative;
+  z-index: 1;
 }
 
 .footer-top {
@@ -15,31 +22,32 @@
   grid-template-columns: 1.5fr 1fr 1.15fr 1.15fr;
   gap: 2.5rem;
   padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(220, 230, 244, 0.12);
 }
 
+.site-footer h3,
+.site-footer h4,
 .footer-brand-title {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--color-heading);
+  color: #54143D;
   margin-bottom: 0.75rem;
 }
 
 .footer-brand-desc {
   font-size: 0.9rem;
   line-height: 1.68;
-  color: var(--color-body);
+  color: #6B4661;
   margin-bottom: 1.25rem;
 }
 
 .footer-col-title {
-  font-family: var(--font-display);
+  font-family: var(--font-label);
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: var(--accent-blue);
+  color: #54143D;
   margin-bottom: 1rem;
 }
 
@@ -50,13 +58,16 @@
 }
 
 .footer-links a {
+  display: inline-block;
   font-size: 0.9rem;
-  color: #CBD5E1;
-  transition: color var(--t-fast);
+  color: #BE185D;
+  font-weight: 500;
+  transition: color var(--t-fast), transform var(--t-fast);
 }
 
 .footer-links a:hover {
-  color: var(--color-heading);
+  color: #9333EA;
+  transform: translateX(3px);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -72,47 +83,53 @@
   align-items: center;
   gap: 0.65rem;
   font-size: 0.9rem;
-  color: #CBD5E1;
+  color: #BE185D;
+  font-weight: 500;
   transition: color var(--t-fast);
 }
 
 .footer-contact-item:hover {
-  color: var(--color-heading);
+  color: #9333EA;
 }
 
 .footer-contact-item svg {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
-  color: var(--accent-blue);
+  color: #BE185D;
 }
 
+/* Separate Dark Plum Copyright Strip */
 .footer-bottom {
-  padding-top: 1.75rem;
+  margin-inline: calc(50% - 50vw);
+  padding: 1.25rem calc(50vw - 50%);
+  background: linear-gradient(135deg, #47142F 0%, #831843 100%);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
   font-size: 0.85rem;
-  color: var(--color-body);
+  color: #FFFFFF;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .footer-status-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  color: #F5DCEB;
 }
 
 .footer-status-pill a {
-  color: var(--accent-blue);
+  color: #FFFFFF;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .footer-status-pill a:hover {
-  color: var(--color-heading);
+  color: #F0A5D0;
 }
 
 /* Floating Bottom-Right Circular Contact Actions */

@@ -1,82 +1,137 @@
 /* ==========================================================================
    DESIGN SYSTEM TOKENS — SANJEEV KUMAR MALIK
-   Graphite & Royal Blue Editorial System
+   Rose Plum Design System (Global Shared Foundation)
    ========================================================================== */
 
 :root {
-  /* Core Graphite & Royal Blue Palette (Phase 3 Executive Architecture) */
-  --color-bg: #111720;
-  --color-section: #19222E;
-  --color-card: #26384C;
-  --color-card-subtle: #202D3C;
-  --color-primary: #477FC0;
-  --color-heading: #F1F3F6;
-  --color-body: #AAB5C2;
+  /* 1. Core Rose Plum Palette (Source of Truth) */
+  --page-bg: #FDF6FA;
+  --surface-bg: rgba(255, 255, 255, 0.88);
+  --surface-tint: rgba(253, 242, 248, 0.88);
+  --border-color: rgba(190, 24, 93, 0.18);
+  --text-main: #2E1026;
+  --text-muted: #6B4661;
+  --accent-1: #BE185D;
+  --accent-violet: #9333EA;
+  --accent-magenta: #A21CAF;
+  --pure-white: #FFFFFF;
 
-  /* Gradient System (Restrained Executive Depth) */
-  --grad-hero: linear-gradient(115deg, #111720 0%, #19283B 58%, #233F60 100%);
-  --grad-cta: linear-gradient(105deg, #3974B8 0%, #528FD0 100%);
-  --grad-cta-hover: linear-gradient(105deg, #4280C6 0%, #5C99DA 100%);
-  --grad-card: linear-gradient(160deg, #223143 0%, #1C2735 100%);
-  --grad-feature: linear-gradient(145deg, #283C52 0%, #1E2E40 100%);
-  --grad-ambient: radial-gradient(ellipse at 80% 20%, rgba(64, 126, 190, 0.20), transparent 65%);
+  --rose-soft: #FDF2F8;
+  --lavender-soft: #FAE8FF;
+  --pink-pale: #FCE7F3;
+  --plum-deep: #831843;
 
-  /* Semantic Aliases Mapped for Cross-Component Consistency */
-  --primary-blue: var(--color-primary);
-  --deep-royal-blue: #8CAFD2;
-  --midnight-navy: #0B111A;
-  --ice-white: #161F2B;
-  --pure-white: var(--color-card-subtle);
-  --light-blue-bg: rgba(71, 127, 192, 0.14);
-  --border-color: rgba(150, 175, 205, 0.14);
-  --text-primary: var(--color-heading);
-  --text-secondary: var(--color-body);
-  --accent-blue: #8CAFD2;
+  --grad-primary: linear-gradient(135deg, #BE185D 0%, #9333EA 60%, #A21CAF 100%);
+  --grad-hero-bg: linear-gradient(155deg, #FDF2F8 0%, #FAE8FF 48%, #FCE7F3 100%);
+  --grad-section-alt: linear-gradient(160deg, #FCE7F3 0%, #FDF4FF 55%, #F3E8FF 100%);
+  --grad-cta: linear-gradient(135deg, #831843 0%, #6B21A8 55%, #86198F 100%);
+  --grad-text: linear-gradient(120deg, #BE185D 0%, #9333EA 60%, #C026D3 100%);
+  --shadow-glow: 0 18px 40px -12px rgba(190, 24, 93, 0.25);
 
-  /* Mapped Surface & Border Tokens */
-  --bg-page: var(--color-bg);
-  --bg-surface: var(--color-card-subtle);
-  --bg-surface-muted: var(--color-section);
-  --bg-surface-subtle: #151E29;
-  --bg-dark: var(--color-bg);
-  --bg-dark-elevated: var(--color-card);
-
-  --text-muted: var(--color-body);
-  --text-subtle: #8996A6;
-  --text-inverse: var(--color-heading);
-
-  --accent-primary: var(--color-primary);
-  --accent-primary-hover: #3B6EAD;
-  --accent-primary-soft: rgba(71, 127, 192, 0.14);
-  --accent-primary-border: rgba(140, 175, 210, 0.28);
-
-  /* Semantic Status Tokens (Restrained Dark Variants) */
-  --accent-emerald: #34D399;
-  --accent-emerald-bright: #10B981;
-  --accent-emerald-soft: rgba(16, 185, 129, 0.12);
-  --accent-emerald-border: rgba(52, 211, 153, 0.30);
-
-  --accent-rose: #F87171;
-  --accent-rose-soft: rgba(248, 113, 113, 0.12);
-  --accent-rose-border: rgba(248, 113, 113, 0.30);
-
-  --border-light: rgba(150, 175, 205, 0.12);
-  --border-medium: rgba(150, 175, 205, 0.24);
-  --border-focus: var(--color-primary);
-
-  /* Elevation Shadows (Clean Dark Depth, Zero Neon Glow) */
-  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.28);
-  --shadow-sm: 0 4px 14px -2px rgba(0, 0, 0, 0.34);
-  --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.42);
-  --shadow-lg: 0 22px 44px -12px rgba(0, 0, 0, 0.52);
-  --shadow-primary: 0 4px 14px -2px rgba(0, 0, 0, 0.38);
-
-  /* Typography */
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* 2. Typography Families */
+  --font-display: 'Sora', 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-label: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing & Layout */
+  /* 3. Semantic Surfaces & Backgrounds */
+  --color-bg: var(--page-bg);
+  --color-bg-alt: var(--rose-soft);
+  --color-surface: var(--surface-bg);
+  --color-section: var(--pink-pale);
+  --color-card: var(--surface-bg);
+  --color-card-subtle: var(--surface-tint);
+
+  --bg-page: var(--page-bg);
+  --bg-surface: var(--surface-bg);
+  --bg-surface-muted: var(--rose-soft);
+  --bg-surface-subtle: var(--pink-pale);
+
+  /* 4. Semantic Text & Link Tokens */
+  --text-heading: var(--text-main);
+  --text-body: var(--text-muted);
+  --text-inverse: #FFFFFF;
+  --color-heading: var(--text-main);
+  --color-text: var(--text-muted);
+  --color-body: var(--text-muted);
+  --color-muted: var(--text-muted);
+  --color-text-primary: var(--text-main);
+  --color-text-secondary: var(--text-muted);
+  --text-primary: var(--text-main);
+  --text-secondary: var(--text-muted);
+  --text-subtle: var(--text-muted);
+  --color-link: var(--accent-1);
+
+  /* 5. Semantic Accent, CTA & Status Tokens */
+  --color-primary: var(--accent-1);
+  --color-primary-dark: var(--plum-deep);
+  --color-cta: var(--accent-1);
+  --color-cta-hover: var(--plum-deep);
+  --accent-primary: var(--accent-1);
+  --accent-primary-hover: var(--plum-deep);
+  --accent-primary-soft: rgba(190, 24, 93, 0.12);
+  --accent-primary-border: rgba(190, 24, 93, 0.28);
+  --accent-emerald: var(--accent-1);
+  --accent-emerald-bright: var(--accent-violet);
+  --accent-emerald-soft: rgba(190, 24, 93, 0.12);
+  --accent-emerald-border: rgba(190, 24, 93, 0.28);
+  --accent-warning: #B45309;
+  --accent-rose: #BE185D;
+  --status-success: var(--accent-1);
+  --status-danger: #B91C1C;
+
+  /* 6. Borders & Focus Rings */
+  --border-subtle: rgba(190, 24, 93, 0.16);
+  --border-strong: rgba(190, 24, 93, 0.30);
+  --color-border: var(--border-color);
+  --border-light: var(--border-subtle);
+  --border-medium: var(--border-strong);
+  --border-focus: var(--accent-1);
+  --focus-ring: 0 0 0 3px rgba(190, 24, 93, 0.22);
+
+  /* 7. Gradient Library */
+  --grad-hero: var(--grad-hero-bg);
+  --grad-editorial: linear-gradient(135deg, #FFFFFF 0%, #FDF6FA 55%, #FDF2F8 100%);
+  --grad-content: linear-gradient(115deg, #FDF6FA 0%, #FFFFFF 52%, #FCE7F3 100%);
+  --grad-service: var(--grad-section-alt);
+  --grad-gallery: linear-gradient(120deg, #FDF2F8 0%, #F3E8FF 55%, #FCE7F3 100%);
+  --grad-timeline: linear-gradient(160deg, #FFFFFF 0%, #FDF2F8 60%, #F3E8FF 100%);
+  --grad-blog: linear-gradient(130deg, #FDF6FA 0%, #FDF2F8 65%, #FFFFFF 100%);
+  --grad-cta-panel: linear-gradient(135deg, #FDF2F8 0%, #FAE8FF 52%, #FCE7F3 100%);
+  --grad-cta-outer: linear-gradient(180deg, #FDF6FA 0%, #FCE7F3 100%);
+  --grad-footer: linear-gradient(135deg, #FDF2F8 0%, #FAE8F3 100%);
+  --grad-card: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(253, 242, 248, 0.90) 65%, rgba(243, 232, 255, 0.86) 100%);
+  --grad-feature: linear-gradient(145deg, #FDF2F8 0%, #F3E8FF 100%);
+  --grad-ambient: radial-gradient(ellipse at 78% 18%, rgba(190, 24, 93, 0.14) 0%, rgba(147, 51, 234, 0.08) 45%, transparent 74%);
+
+  /* Button, Form, Table & Code Gradients */
+  --grad-btn-primary: var(--grad-primary);
+  --grad-btn-primary-hover: var(--grad-cta);
+  --grad-btn-secondary: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 242, 248, 0.92) 100%);
+  --grad-input: linear-gradient(180deg, #FFFFFF 0%, #FDF6FA 100%);
+  --grad-table-head: linear-gradient(120deg, #FCE7F3 0%, #F3E8FF 100%);
+  --grad-table-row-alt: linear-gradient(90deg, #FDF6FA 0%, #FFFFFF 100%);
+  --grad-code: linear-gradient(145deg, #FDF6FA 0%, #FDF2F8 65%, #F3E8FF 100%);
+
+  /* Light Rose-Plum IDE Syntax Palette */
+  --code-bg: var(--grad-code);
+  --code-border: rgba(190, 24, 93, 0.24);
+  --code-text: #2E1026;
+  --code-comment: #6B4661;
+  --code-keyword: #BE185D;
+  --code-string: #9333EA;
+  --code-ident: #831843;
+  --code-func: #A21CAF;
+  --code-number: #7E22CE;
+
+  /* 8. Elevation Shadows (Soft Rose-Violet Depth) */
+  --shadow-xs: 0 2px 6px rgba(190, 24, 93, 0.06);
+  --shadow-sm: 0 6px 18px -4px rgba(190, 24, 93, 0.10);
+  --shadow-md: 0 12px 28px -8px rgba(190, 24, 93, 0.15);
+  --shadow-lg: var(--shadow-glow);
+  --shadow-primary: 0 10px 24px -6px rgba(190, 24, 93, 0.30);
+
+  /* 9. Spacing & Layout */
   --container-max: 1240px;
   --container-narrow: 880px;
   --header-top-h: 38px;
@@ -85,23 +140,35 @@
   --section-py: 4.75rem;
   --section-py-sm: 3.25rem;
 
-  /* Consistent Border Radius Scale */
+  /* 10. Border Radius Scale */
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 18px;
   --radius-pill: 9999px;
 
-  /* Transitions */
+  /* 11. Transitions */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --t-fast: 150ms var(--ease-out);
   --t-base: 240ms var(--ease-out);
 
-  /* Z-index Scale */
+  /* 12. Z-index Scale */
   --z-drawer: 890;
   --z-header: 900;
   --z-dropdown: 950;
   --z-fab: 960;
   --z-modal: 1000;
   --z-toast: 1100;
+
+  /* 13. Scoped Compatibility Aliases for Existing Inner Page Stylesheets */
+  --primary-blue: var(--accent-1);
+  --deep-royal-blue: var(--plum-deep);
+  --accent-blue: var(--accent-1);
+  --light-blue-bg: var(--pink-pale);
+  --ice-white: var(--page-bg);
+  --midnight-navy: var(--text-main);
+  --emerald: var(--accent-1);
+  --emerald-deep: var(--plum-deep);
+  --grad-cta-hover: var(--grad-btn-primary-hover);
+  --grad-soft: var(--grad-content);
 }

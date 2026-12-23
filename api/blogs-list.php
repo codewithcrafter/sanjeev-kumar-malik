@@ -14,17 +14,19 @@ if ($category === '') {
     $category = 'all';
 }
 $search = trim((string) ($_GET['q'] ?? ''));
+$excludeId = max(0, (int) ($_GET['exclude_id'] ?? 0));
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $perPage = max(1, min(24, (int) ($_GET['per_page'] ?? 6)));
 
 try {
     $pdo = get_db();
     $res = get_published_blogs_filtered($pdo, [
-        'tag'      => $tag,
-        'category' => $category,
-        'q'        => $search,
-        'page'     => $page,
-        'per_page' => $perPage,
+        'tag'        => $tag,
+        'category'   => $category,
+        'q'          => $search,
+        'exclude_id' => $excludeId,
+        'page'       => $page,
+        'per_page'   => $perPage,
     ]);
 
     $blogIds = array_column($res['rows'], 'id');

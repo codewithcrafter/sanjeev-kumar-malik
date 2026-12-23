@@ -93,13 +93,36 @@ $schemaJsonSafe = preg_replace('/https?:\/\/(?:www\.)?sanjeevkumarmalik\.in(?:\.
     <meta property="og:title" content="<?= e($metaTitle) ?>">
     <meta property="og:description" content="<?= e($metaDesc) ?>">
     <meta property="og:image" content="<?= e($featuredImg) ?>">
+    <?php
+    $articleAuthorMeta = $authorName !== '' ? $authorName : 'The MY UGC VIDEO Editorial Team';
+    ?>
+    <meta property="article:author" content="<?= e($articleAuthorMeta) ?>">
+    <?php
+    if (!empty($tags) && is_array($tags)) {
+        $seenArticleTags = [];
+        foreach ($tags as $tagItem) {
+            $tagName = trim((string) (is_array($tagItem) ? ($tagItem['name'] ?? '') : $tagItem));
+            if ($tagName === '') {
+                continue;
+            }
+            $tagKey = mb_strtolower($tagName);
+            if (isset($seenArticleTags[$tagKey])) {
+                continue;
+            }
+            $seenArticleTags[$tagKey] = true;
+            ?>
+    <meta property="article:tag" content="<?= e($tagName) ?>">
+            <?php
+        }
+    }
+    ?>
     <link rel="canonical" href="<?= e($canonicalUrl) ?>">
     <script type="application/ld+json"><?= $schemaJsonSafe ?></script>
   <?php endif; ?>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230866E8'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23BE185D'/><stop offset='65%25' stop-color='%239333EA'/><stop offset='100%25' stop-color='%23A21CAF'/></linearGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/reset.css">
   <link rel="stylesheet" href="/css/global.css">

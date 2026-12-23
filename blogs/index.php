@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/blog-functions.php';
+require_once __DIR__ . '/../includes/markdown.php';
 
 $activeTag = trim((string) ($_GET['tag'] ?? ''));
 $activeCat = trim((string) ($_GET['category'] ?? 'all'));
@@ -16,6 +17,7 @@ $perPage = 6;
 $isFiltered = ($activeTag !== '' || ($activeCat !== '' && $activeCat !== 'all') || $activeSearch !== '');
 
 $allPosts = [];
+$featuredPost = null;
 $totalPosts = 0;
 $totalPages = 1;
 $categories = [];
@@ -24,12 +26,30 @@ $tagsByBlog = [];
 try {
     $pdo = get_db();
     $categories = get_blog_categories($pdo);
+    $fRow = get_featured_blog($pdo);
+    if ($fRow) {
+        $fid = (int) $fRow['id'];
+        $fWords = max(200, str_word_count(strip_tags((string) ($fRow['content'] ?? $fRow['excerpt'] ?? ''))));
+        $featuredPost = [
+            'id'             => $fid,
+            'slug'           => $fRow['slug'],
+            'title'          => $fRow['title'],
+            'excerpt'        => $fRow['excerpt'],
+            'author_name'    => trim((string) ($fRow['author_name'] ?? '')),
+            'featured_image' => $fRow['featured_image'] ?: '/assets/images/Web-Development.webp',
+            'category_name'  => $fRow['category_name'] ?: 'Engineering',
+            'category_slug'  => $fRow['category_slug'] ?: 'webapps',
+            'date_label'     => date('M j, Y', strtotime($fRow['published_at'] ?: $fRow['created_at'])),
+            'read_time'      => max(3, (int) ceil($fWords / 200)) . ' min read',
+        ];
+    }
+
     $res = get_published_blogs_filtered($pdo, [
-        'tag'      => $activeTag,
-        'category' => $activeCat,
-        'q'        => $activeSearch,
-        'page'     => $currentPage,
-        'per_page' => $perPage,
+        'tag'        => $activeTag,
+        'category'   => $activeCat,
+        'q'          => $activeSearch,
+        'page'       => $currentPage,
+        'per_page'   => $perPage,
     ]);
     $totalPosts = $res['total'];
     $totalPages = $res['total_pages'];
@@ -73,20 +93,27 @@ $buildQueryUrl = static function (array $overrides = []) use ($activeTag, $activ
     return '/blogs' . ($qs !== '' ? '?' . $qs : '');
 };
 
+$blogsMdPath = md_resolve_path('pages', '/blogs');
+$blogsMdDoc = $blogsMdPath ? md_parse_file($blogsMdPath) : null;
+$blogsMeta = $blogsMdDoc ? $blogsMdDoc['meta'] : [];
+$blogsDefaultTitle = ($blogsMeta['meta_title'] ?? '') !== '' ? $blogsMeta['meta_title'] : 'Technical Web Engineering Blogs & Insights — Sanjeev Kumar Malik';
+$blogsDefaultDesc = ($blogsMeta['meta_description'] ?? '') !== '' ? $blogsMeta['meta_description'] : 'In-depth technical guides, WordPress engineering, UI/UX design patterns, Core Web Vitals, and e-commerce optimization authored for founders and technical teams.';
+$blogsDefaultIntro = ($blogsMdDoc && $blogsMdDoc['summary'] !== '') ? $blogsMdDoc['summary'] : 'Practical, battle-tested perspectives on WordPress development, headless architecture, UI/UX conversions, and technical SEO written for founders and engineers.';
+
 $pageHeading = $activeTag !== ''
     ? 'Articles Tagged #' . $activeTag
     : 'Engineering Blogs &amp; <span class="accent-highlight">Architectural Essays</span>';
 $pageIntro = $activeTag !== ''
     ? 'Showing published technical articles and engineering guides tagged under #' . $activeTag . '.'
-    : 'Practical, battle-tested perspectives on WordPress development, headless architecture, UI/UX conversions, and technical SEO written for founders and engineers.';
+    : $blogsDefaultIntro;
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= $activeTag !== '' ? e('Articles Tagged #' . $activeTag) . ' | ' : '' ?>Technical Web Engineering Blogs &amp; Insights — Sanjeev Kumar Malik</title>
-  <meta name="description" content="In-depth technical guides, WordPress engineering, UI/UX design patterns, Core Web Vitals, and e-commerce optimization authored for founders and technical teams.">
+  <title><?= $activeTag !== '' ? e('Articles Tagged #' . $activeTag) . ' | ' : '' ?><?= e($blogsDefaultTitle) ?></title>
+  <meta name="description" content="<?= e($blogsDefaultDesc) ?>">
   <?php if ($isFiltered): ?>
     <meta name="robots" content="noindex, follow">
   <?php endif; ?>
@@ -95,10 +122,10 @@ $pageIntro = $activeTag !== ''
   <meta property="og:description" content="Actionable engineering essays on WordPress, Next.js, Core Web Vitals, and E-commerce conversion flows.">
   <meta property="og:image" content="/assets/images/Web-Development.webp">
   <link rel="canonical" href="http://demo.sanjeevkumarmalik.in/blogs">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230866E8'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23BE185D'/><stop offset='65%25' stop-color='%239333EA'/><stop offset='100%25' stop-color='%23A21CAF'/></linearGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)'/><text x='50' y='64' font-size='42' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/reset.css">
   <link rel="stylesheet" href="/css/global.css">
@@ -140,8 +167,46 @@ $pageIntro = $activeTag !== ''
     </div>
   </section>
 
+  <?php if ($featuredPost !== null): ?>
+  <section class="section featured-article-section" aria-label="Featured Article">
+    <div class="container">
+      <article class="featured-article-card" data-category="<?= e($featuredPost['category_slug']) ?>" data-slug="<?= e($featuredPost['slug']) ?>">
+        <span class="featured-article-badge">FEATURED ARTICLE</span>
+        <div class="featured-article-media">
+          <a href="/blogs/<?= e($featuredPost['slug']) ?>" class="featured-article-image-link" aria-label="Read <?= e($featuredPost['title']) ?>">
+            <img src="<?= e($featuredPost['featured_image']) ?>" alt="<?= e($featuredPost['title']) ?>" class="featured-article-image" loading="eager">
+          </a>
+        </div>
+        <div class="featured-article-body">
+          <div class="featured-article-meta">
+            <?php if (!empty($featuredPost['category_slug'])): ?>
+              <a href="<?= e($buildQueryUrl(['category' => $featuredPost['category_slug'], 'page' => 1])) ?>" class="blog-category-tag"><?= e($featuredPost['category_name']) ?></a>
+            <?php else: ?>
+              <span class="blog-category-tag"><?= e($featuredPost['category_name']) ?></span>
+            <?php endif; ?>
+            <span class="featured-meta-text"><?= e($featuredPost['date_label']) ?></span>
+            <span class="featured-meta-dot" aria-hidden="true">•</span>
+            <span class="featured-meta-text"><?= e($featuredPost['read_time']) ?></span>
+          </div>
+          <h2 class="featured-article-title">
+            <a href="/blogs/<?= e($featuredPost['slug']) ?>"><?= e($featuredPost['title']) ?></a>
+          </h2>
+          <p class="featured-article-excerpt"><?= e($featuredPost['excerpt']) ?></p>
+          <?php if ($featuredPost['author_name'] !== ''): ?>
+            <div class="featured-article-author">By <?= e($featuredPost['author_name']) ?></div>
+          <?php endif; ?>
+          <div class="featured-article-actions">
+            <a href="/blogs/<?= e($featuredPost['slug']) ?>" class="btn-primary featured-read-btn">Read Article →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <?php endif; ?>
+
   <section class="section" style="padding-top: 0;">
     <div class="container">
+      <h2 class="blogs-topic-heading">Explore by Topic</h2>
       <div class="blogs-controls-row">
         <div class="blogs-filter-strip">
           <a href="<?= e($buildQueryUrl(['category' => 'all', 'page' => 1])) ?>" class="filter-btn <?= $activeCat === 'all' ? 'active' : '' ?>">All Categories</a>
@@ -187,6 +252,7 @@ $pageIntro = $activeTag !== ''
           <a href="/blogs" class="btn-primary">View All Articles →</a>
         </div>
       <?php else: ?>
+        <?php if (!empty($allPosts)): ?>
         <div class="blogs-grid" id="blogsGrid">
           <?php foreach ($allPosts as $post): ?>
             <article class="blog-card" data-category="<?= e($post['category_slug']) ?>" data-slug="<?= e($post['slug']) ?>">
@@ -219,6 +285,7 @@ $pageIntro = $activeTag !== ''
             </article>
           <?php endforeach; ?>
         </div>
+        <?php endif; ?>
 
         <?php if ($totalPages > 1): ?>
           <div id="blogsShowMoreWrap"

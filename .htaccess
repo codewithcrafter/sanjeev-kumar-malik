@@ -1,5 +1,10 @@
 Options -Indexes
 DirectoryIndex index.php index.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_mime.c>
+  AddCharset UTF-8 .txt .md .xml .html .css .js .json
+</IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -9,9 +14,19 @@ DirectoryIndex index.php index.html
     DirectorySlash Off
   </IfModule>
 
-  # Block direct access to config, includes, database, content, and hidden dotfiles
-  RewriteRule ^(config|includes|database|content)(/.*)?$ - [F,L,NC]
-  RewriteRule ^\.git(/.*)?$ - [F,L,NC]
+  # Reject traversal syntax and direct requests into the physical Markdown tree.
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]*(?:\.\.|%2e) [NC]
+  RewriteRule ^ - [F,L]
+  RewriteRule ^markdown(/.*)?$ - [F,L,NC]
+
+  # Block direct access to config, includes, database, content, markdown, logs, and hidden dotfiles
+  RewriteRule ^(logs|\.(?:git|agent))(/.*)?$ - [F,L,NC]
+  RewriteCond %{THE_REQUEST} !\s/+[^?\s]+\.md(?:\?|\s) [NC]
+  RewriteRule ^(config|includes|database|content|markdown)(/.*)?$ - [F,L,NC]
+
+  # Resolve public Markdown URLs through the explicit registry endpoint.
+  # This runs before normal public HTML routes and never serves the physical files directly.
+  RewriteRule ^(.+)\.md$ config/markdown-public.php?path=$1 [QSA,NC]
 
   # Canonicalize direct .html / .php requests using THE_REQUEST to prevent rewrite loops
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
@@ -45,7 +60,7 @@ DirectoryIndex index.php index.html
   RewriteRule ^(.+?)/?$ $1/index.html [L]
 </IfModule>
 
-<FilesMatch "\.(sql|md|log|bak|env)$">
+<FilesMatch "\.(sql|log|bak|env|lock)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -54,3 +69,13 @@ DirectoryIndex index.php index.html
     Deny from all
   </IfModule>
 </FilesMatch>
+
+<Files "markdown-public.php">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+  </IfModule>
+</Files>

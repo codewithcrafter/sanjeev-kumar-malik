@@ -189,31 +189,76 @@ $slugPreviewVal = $form['slug'] !== '' ? $form['slug'] : 'your-article-slug';
       </div>
 
       <div class="visual-doc-toolbar" role="toolbar" aria-label="Document Formatting Tools">
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="undo" title="Undo">Undo</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="redo" title="Redo">Redo</button>
-        <span class="visual-tool-sep"></span>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="p">P</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="h1">H1</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="h2">H2</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="h3">H3</button>
-        <span class="visual-tool-sep"></span>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="bold"><strong>B</strong></button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="italic"><em>I</em></button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="underline"><u>U</u></button>
-        <span class="visual-tool-sep"></span>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="insertUnorderedList">• List</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="insertOrderedList">1. List</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="blockquote">Quote</button>
-        <span class="visual-tool-sep"></span>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="createLink">Link</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="unlink">Unlink</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="insertImage">Image</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="insertTable">Table</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="insertHorizontalRule">Divider</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="pre">Code</button>
-        <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="insertTakeaway">Takeaway</button>
+        <div class="visual-toolbar-group">
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="undo" title="Undo (Ctrl+Z)" aria-label="Undo">Undo</button>
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="redo" title="Redo (Ctrl+Y)" aria-label="Redo">Redo</button>
+        </div>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <div class="visual-toolbar-group">
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="p" title="Paragraph" aria-label="Paragraph">P</button>
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="h2" title="Heading 2" aria-label="Heading 2">H2</button>
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="h3" title="Heading 3" aria-label="Heading 3">H3</button>
+        </div>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <div class="visual-toolbar-group">
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button>
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic"><em>I</em></button>
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="underline" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+        </div>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <div class="visual-toolbar-group">
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="insertUnorderedList" title="Bulleted List" aria-label="Bulleted List">• List</button>
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="insertOrderedList" title="Numbered List" aria-label="Numbered List">1. List</button>
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="formatBlock" data-val="blockquote" title="Blockquote" aria-label="Blockquote">Quote</button>
+        </div>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <div class="visual-toolbar-group">
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="createLink" title="Insert Link" aria-label="Insert Link">Link</button>
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="unlink" title="Remove Link" aria-label="Remove Link">Unlink</button>
+        </div>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <div class="visual-toolbar-group">
+          <div class="editor-toolbar-popover-wrap">
+            <button type="button" id="tablePickerToggleBtn" class="editor-tool-btn" aria-haspopup="true" aria-expanded="false" title="Insert Table">Table ▾</button>
+            <div id="tablePickerPopover" class="editor-popover editor-table-picker" hidden>
+              <div id="tablePickerLabel" class="editor-table-picker-label">Insert Table: 3 × 3</div>
+              <div id="tablePickerGrid" class="editor-table-picker-grid" role="grid" aria-label="Choose table dimensions"></div>
+            </div>
+          </div>
+          <button type="button" class="editor-tool-btn visual-tool-btn" data-cmd="insertTakeaway" title="Insert Key Takeaway Box" aria-label="Insert Key Takeaway Box">Key Takeaway</button>
+        </div>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <div class="visual-toolbar-group">
+          <div class="editor-toolbar-popover-wrap">
+            <button type="button" id="moreToolsToggleBtn" class="editor-tool-btn" aria-haspopup="true" aria-expanded="false" title="More Formatting Tools">More ▾</button>
+            <div id="moreToolsMenu" class="editor-popover editor-more-menu" hidden>
+              <button type="button" class="editor-menu-item visual-tool-btn" data-cmd="formatBlock" data-val="h1" title="Heading 1">H1 — Main Heading</button>
+              <button type="button" class="editor-menu-item visual-tool-btn" data-cmd="insertImage" title="Upload Inline Image">Image — Inline Upload</button>
+              <button type="button" class="editor-menu-item visual-tool-btn" data-cmd="insertHorizontalRule" title="Insert Horizontal Divider">Divider — Rule</button>
+              <button type="button" class="editor-menu-item visual-tool-btn" data-cmd="formatBlock" data-val="pre" title="Insert Code Block">Code Block</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="inlineUploadProgress" class="admin-field-hint" style="display:none; padding:0.35rem 0.65rem; background:rgba(71,127,192,0.14); border-left:1px solid var(--adm-border); border-right:1px solid var(--adm-border);"></div>
+      <div id="tableContextToolbar" class="table-context-toolbar" role="toolbar" aria-label="Table Editing Tools" hidden>
+        <span class="table-context-label">Table</span>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="row-above" title="Insert Row Above">+ Row ↑</button>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="row-below" title="Insert Row Below">+ Row ↓</button>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="row-delete" title="Delete Current Row">- Row</button>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="col-left" title="Insert Column Left">+ Col ←</button>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="col-right" title="Insert Column Right">+ Col →</button>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="col-delete" title="Delete Current Column">- Col</button>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="toggle-header-row" title="Toggle Header Row">Hdr Row</button>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="toggle-header-col" title="Toggle Header Column">Hdr Col</button>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="merge-right" title="Merge With Right Cell">Merge →</button>
+        <button type="button" class="editor-tool-btn table-ctx-btn" data-table-action="split-cell" title="Split Merged Cell">Split</button>
+        <span class="visual-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="editor-tool-btn table-ctx-btn editor-tool-btn--danger" data-table-action="delete-table" title="Delete Entire Table">Delete Table</button>
+      </div>
+      <div id="inlineUploadProgress" class="admin-field-hint" style="display:none; padding:0.35rem 0.65rem; background:rgba(190,24,93,0.10); border-left:1px solid var(--adm-border); border-right:1px solid var(--adm-border);"></div>
 
       <div id="visualEditorPane">
         <div id="visualDocSurface" class="visual-doc-surface" contenteditable="true" aria-label="Visual Document Editor"></div>

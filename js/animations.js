@@ -32,6 +32,7 @@ export function initAnimations() {
         entries.forEach((entry) => {
           if (entry.isIntersecting && !counted) {
             counted = true;
+            triggerEl.classList.add('is-counted');
             metricNumbers.forEach((el) => {
               const targetAttr = el.getAttribute('data-target');
               if (targetAttr) {
@@ -62,20 +63,24 @@ export function initAnimations() {
 
   initExperienceTimeline(prefersReduced);
   initScrollReveals(prefersReduced);
+  initHomepageAnimations(prefersReduced);
+  initAboutAnimations(prefersReduced);
+  initPageSpecificAnimations(prefersReduced);
 }
 
 function initScrollReveals(prefersReduced) {
   if (prefersReduced || !('IntersectionObserver' in window)) return;
   const candidates = document.querySelectorAll(
-    '.home-service-card, .home-process-card, .home-review-card, .home-hub-card, .pillar-card, .capability-card, .service-hub-card, .blog-card'
+    '.home-stat-col, .home-service-card, .home-process-card, .home-review-card, .home-hub-card, .bento-principle-card, .tech-matrix-card, .guarantee-card, .ed-vtimeline-card, .ed-quote-block, .pillar-card, .capability-card, .service-hub-card, .blog-card'
   );
   if (candidates.length === 0) return;
 
   const vh = window.innerHeight || document.documentElement.clientHeight;
   const toObserve = [];
-  candidates.forEach((el) => {
+  candidates.forEach((el, idx) => {
     const rect = el.getBoundingClientRect();
     if (rect.top > vh * 0.94) {
+      el.style.setProperty('--reveal-delay', `${(idx % 4) * 60}ms`);
       el.classList.add('reveal-on-scroll');
       toObserve.push(el);
     }
@@ -179,4 +184,196 @@ function initExperienceTimeline(prefersReduced) {
 
   positionTrack();
   updateProgress();
+}
+
+/**
+ * Homepage-only section animations (strictly scoped to .home-hero pages).
+ */
+function initHomepageAnimations(prefersReduced) {
+  const hero = document.querySelector('.home-hero');
+  if (!hero) return;
+
+  const canvasPalette = {
+    c1: '190, 24, 93',
+    c2: '147, 51, 234',
+    c3: '217, 70, 239'
+  };
+  hero.style.setProperty('--rose-c1', canvasPalette.c1);
+  hero.style.setProperty('--rose-c2', canvasPalette.c2);
+  hero.style.setProperty('--rose-c3', canvasPalette.c3);
+
+  const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 1. Hero staggered entrance (safe: elements remain visible if JS fails)
+  if (!prefersReduced) {
+    hero.classList.add('home-hero--anim');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        hero.classList.add('home-hero--entered');
+      });
+    });
+  }
+
+  // 3. Services cards: subtle desktop 3D tilt + cursor-following spotlight
+  if (!prefersReduced && isDesktopPointer) {
+    document.querySelectorAll('.home-service-card').forEach((card) => {
+      let cardRaf = null;
+      let lastE = null;
+      card.addEventListener('pointermove', (e) => {
+        lastE = e;
+        if (!cardRaf) {
+          cardRaf = requestAnimationFrame(() => {
+            cardRaf = null;
+            if (!lastE) return;
+            const r = card.getBoundingClientRect();
+            const px = ((lastE.clientX - r.left) / r.width) * 100;
+            const py = ((lastE.clientY - r.top) / r.height) * 100;
+            const rx = (((lastE.clientY - r.top) / r.height) - 0.5) * -3.5;
+            const ry = (((lastE.clientX - r.left) / r.width) - 0.5) * 3.5;
+            card.style.setProperty('--card-mx', `${px.toFixed(1)}%`);
+            card.style.setProperty('--card-my', `${py.toFixed(1)}%`);
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+          });
+        }
+      }, { passive: true });
+      card.addEventListener('pointerleave', () => {
+        lastE = null;
+        card.style.transform = '';
+      }, { passive: true });
+    });
+  }
+
+  // 4. Process section: progressive connecting-path & sequential step highlight
+  const processSection = document.querySelector('.home-process-section');
+  const processCards = document.querySelectorAll('.home-process-card');
+  if (processSection && processCards.length > 0 && 'IntersectionObserver' in window) {
+    if (prefersReduced) {
+      processSection.classList.add('is-path-drawn');
+      processCards.forEach((c) => c.classList.add('is-step-active'));
+    } else {
+      const pObs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            processSection.classList.add('is-path-drawn');
+            processCards.forEach((card, i) => {
+              setTimeout(() => card.classList.add('is-step-active'), i * 140);
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+      pObs.observe(processSection);
+    }
+  }
+
+  // 5. Subtle magnetic CTA button hover (desktop fine-pointer only)
+  if (!prefersReduced && isDesktopPointer) {
+    document.querySelectorAll('.home-hero .btn-primary, .home-hero .btn-secondary, .home-startup-banner .btn-primary, .home-final-cta-panel .btn-primary').forEach((btn) => {
+      let btnRaf = null;
+      let lastEvt = null;
+      btn.addEventListener('pointermove', (e) => {
+        lastEvt = e;
+        if (!btnRaf) {
+          btnRaf = requestAnimationFrame(() => {
+            btnRaf = null;
+            if (!lastEvt) return;
+            const r = btn.getBoundingClientRect();
+            const dx = Math.max(-4, Math.min(4, ((lastEvt.clientX - r.left) / r.width - 0.5) * 8));
+            const dy = Math.max(-3, Math.min(3, ((lastEvt.clientY - r.top) / r.height - 0.5) * 6));
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+        }
+      }, { passive: true });
+      btn.addEventListener('pointerleave', () => {
+        lastEvt = null;
+        btn.style.transform = '';
+      }, { passive: true });
+    });
+  }
+}
+
+/**
+ * About-page-only editorial animations (strictly scoped to .about-ed-hero).
+ */
+function initAboutAnimations(prefersReduced) {
+  const aboutHero = document.querySelector('.about-ed-hero');
+  if (!aboutHero) return;
+
+  if (!prefersReduced) {
+    aboutHero.classList.add('about-ed-hero--anim');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        aboutHero.classList.add('about-ed-hero--entered');
+      });
+    });
+  }
+}
+
+/**
+ * Page-specific interactive enhancements for Services, Blogs, Articles & Contact.
+ */
+function initPageSpecificAnimations(prefersReduced) {
+  const isDesktopPointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Services & Case Study cards: subtle cursor spotlight on desktop
+  if (!prefersReduced && isDesktopPointer) {
+    document.querySelectorAll('.service-hub-card, .pillar-card, .capability-card, .service-case-study-card').forEach((card) => {
+      let rafId = null;
+      let lastEvt = null;
+      card.addEventListener('pointermove', (e) => {
+        lastEvt = e;
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            rafId = null;
+            if (!lastEvt) return;
+            const r = card.getBoundingClientRect();
+            const px = ((lastEvt.clientX - r.left) / r.width) * 100;
+            const py = ((lastEvt.clientY - r.top) / r.height) * 100;
+            card.style.setProperty('--card-mx', `${px.toFixed(1)}%`);
+            card.style.setProperty('--card-my', `${py.toFixed(1)}%`);
+          });
+        }
+      }, { passive: true });
+    });
+  }
+
+  // Blog article / service process items: subtle reveal on scroll
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const items = document.querySelectorAll('.process-card, .deliverable-item, .article-prose blockquote, .article-prose .key-takeaway');
+    if (items.length > 0) {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const toWatch = [];
+      items.forEach((el, idx) => {
+        if (el.getBoundingClientRect().top > vh * 0.94) {
+          el.style.setProperty('--reveal-delay', `${(idx % 4) * 55}ms`);
+          el.classList.add('reveal-on-scroll');
+          toWatch.push(el);
+        }
+      });
+      if (toWatch.length > 0) {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        toWatch.forEach((el) => obs.observe(el));
+      }
+    }
+  }
+
+  // Contact & sidebar forms: tactile Rose Plum focus/filled state
+  document.querySelectorAll('.contact-form-card .form-input, .contact-form-card .form-textarea, .contact-form-card .form-select, .sidebar-lead-form .form-input').forEach((field) => {
+    const syncFilled = () => {
+      field.classList.toggle('is-filled', Boolean(field.value && field.value.trim().length > 0));
+    };
+    field.addEventListener('focus', () => field.classList.add('is-focused'));
+    field.addEventListener('blur', () => {
+      field.classList.remove('is-focused');
+      syncFilled();
+    });
+    syncFilled();
+  });
 }

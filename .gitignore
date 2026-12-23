@@ -1,0 +1,13 @@
+# AI development workflows
+/.agent/
+
+# Database backups
+/database/backups/
+
+# Runtime logs and locks
+/logs/*
+!/logs/.gitkeep
+
+# Temporary files
+*.tmp
+*.bak

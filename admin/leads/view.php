@@ -18,6 +18,17 @@ if (!$lead) {
     redirect('/admin/leads/index.php');
 }
 
+// Mark unread lead as read when opened, preserving business workflow status
+if ((int) ($lead['is_read'] ?? 0) === 0) {
+    try {
+        $markRead = $pdo->prepare('UPDATE leads SET is_read = 1 WHERE id = :id AND is_read = 0');
+        $markRead->execute([':id' => $id]);
+        $lead['is_read'] = 1;
+    } catch (Throwable $ex) {
+        // Non-fatal: continue rendering detail page
+    }
+}
+
 $pageTitle = 'Lead #' . $id;
 $breadcrumbs = [['label' => 'Leads Management', 'url' => '/admin/leads/index.php'], ['label' => 'Lead #' . $id]];
 $activeNav = 'leads';

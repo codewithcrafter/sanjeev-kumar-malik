@@ -108,10 +108,10 @@ export function initInteractions() {
       e.preventDefault();
       const origHtml = ecomCartBtn.innerHTML;
       ecomCartBtn.textContent = 'Processing UPI Intent...';
-      ecomCartBtn.style.backgroundColor = '#064DB5';
+      ecomCartBtn.style.backgroundColor = '#be185d';
       setTimeout(() => {
         ecomCartBtn.textContent = 'Order Verified • Delivery in 24h';
-        ecomCartBtn.style.backgroundColor = '#0B1733';
+        ecomCartBtn.style.backgroundColor = '#831843';
         showToast('Instant UPI checkout intent simulation completed!');
         setTimeout(() => {
           ecomCartBtn.innerHTML = origHtml;

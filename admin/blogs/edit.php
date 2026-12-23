@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth-check.php';
 require_once __DIR__ . '/../../includes/blog-functions.php';
+require_once __DIR__ . '/../../includes/blog-sync.php';
 
 $id = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
 if ($id <= 0) {
@@ -131,8 +132,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':id'                     => $id,
                 ]);
 
+                if ($status !== 'published') {
+                    $pdo->prepare('UPDATE blogs SET is_featured = 0 WHERE id = :id')->execute([':id' => $id]);
+                }
+
                 sync_blog_tags($pdo, $id, $form['tags']);
-                set_flash('success', 'Blog article updated successfully.');
+                if ($status === 'published' || ($blog['status'] ?? '') === 'published') {
+                    $syncRes = sync_all_blog_artifacts($pdo);
+                    if (!$syncRes['ok']) {
+                        $_SESSION['_sync_error'] = $syncRes['error'] ?? 'Synchronization failed.';
+                        set_flash('error', 'Blog saved, but sitemap/llms/Markdown sync failed: ' . $_SESSION['_sync_error']);
+                    } else {
+                        unset($_SESSION['_sync_error']);
+                        set_flash('success', 'Blog article updated and synchronized.');
+                    }
+                } else {
+                    set_flash('success', 'Blog article updated successfully.');
+                }
                 redirect('/admin/blogs/edit.php?id=' . $id);
             } catch (Throwable $ex) {
                 $error = $ex instanceof RuntimeException ? $ex->getMessage() : 'Could not update blog article.';

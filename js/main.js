@@ -1,6 +1,7 @@
 /**
  * main.js — Application Entry Point
  */
+import './ambient.js';
 import { initModalsAndFloatingActions } from './components.js';
 import { initNavigation } from './navigation.js';
 import { initAnimations } from './animations.js';

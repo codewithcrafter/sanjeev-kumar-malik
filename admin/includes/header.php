@@ -12,7 +12,7 @@ $flash = get_flash();
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title><?= e($pageTitle) ?> | <?= e(APP_NAME) ?></title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230866E8'/><text x='50' y='66' font-size='48' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23BE185D'/><stop offset='65%25' stop-color='%239333EA'/><stop offset='100%25' stop-color='%23A21CAF'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='url(%23g)'/><text x='50' y='66' font-size='48' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>S</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
@@ -51,5 +51,15 @@ $flash = get_flash();
         <?php if ($flash): ?>
           <div class="admin-alert admin-alert-<?= e($flash['type']) ?>" role="alert">
             <?= e($flash['message']) ?>
+          </div>
+        <?php endif; ?>
+        <?php if (!empty($_SESSION['_sync_error'])): ?>
+          <div class="admin-alert admin-alert-error" role="alert" style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+            <span><strong>Sync Warning:</strong> <?= e((string) $_SESSION['_sync_error']) ?></span>
+            <form method="post" action="/admin/blogs/sync.php" style="margin:0;">
+              <?= csrf_field() ?>
+              <input type="hidden" name="return_to" value="<?= e($_SERVER['REQUEST_URI'] ?? '/admin/blogs/index.php') ?>">
+              <button type="submit" class="admin-btn-primary admin-btn-sm">Retry Sync</button>
+            </form>
           </div>
         <?php endif; ?>
