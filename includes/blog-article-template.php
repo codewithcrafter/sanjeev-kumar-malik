@@ -131,7 +131,7 @@ $schemaJsonSafe = preg_replace('/https?:\/\/(?:www\.)?sanjeevkumarmalik\.in(?:\.
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/pages.css">
   <link rel="stylesheet" href="/css/responsive.css">
-  <link rel="stylesheet" href="/css/editorial.css">
+  <link rel="stylesheet" href="/css/editorial.css?v=<?= (int) @filemtime(__DIR__ . '/../css/editorial.css') ?>">
 </head>
 <body class="editorial-page">
 <div class="reading-progress-track" aria-hidden="true">
