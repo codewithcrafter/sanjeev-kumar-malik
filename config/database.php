@@ -12,6 +12,41 @@ declare(strict_types=1);
  * Never commit real production credentials to version control.
  */
 
+function resolve_production_db_config_path(?string $configDir = null): string
+{
+    $overrideFile = getenv('DB_CONFIG_FILE');
+    if ($overrideFile !== false && $overrideFile !== '') {
+        return $overrideFile;
+    }
+
+    $baseDir = $configDir ?? __DIR__;
+    $projectRoot = dirname($baseDir);
+
+    // Walk ancestors to locate public_html and always resolve one level above it
+    $cursor = $projectRoot;
+    while ($cursor !== '' && $cursor !== dirname($cursor)) {
+        if (strtolower(basename($cursor)) === 'public_html') {
+            return dirname($cursor) . DIRECTORY_SEPARATOR . 'database.production.php';
+        }
+        $cursor = dirname($cursor);
+    }
+
+    // Fallback when project root is not inside a public_html directory
+    return dirname($projectRoot) . DIRECTORY_SEPARATOR . 'database.production.php';
+}
+
+function is_inside_public_html(?string $configDir = null): bool
+{
+    $cursor = dirname($configDir ?? __DIR__);
+    while ($cursor !== '' && $cursor !== dirname($cursor)) {
+        if (strtolower(basename($cursor)) === 'public_html') {
+            return true;
+        }
+        $cursor = dirname($cursor);
+    }
+    return false;
+}
+
 function resolve_db_config(): array
 {
     $envHost = getenv('DB_HOST');
@@ -40,11 +75,8 @@ function resolve_db_config(): array
         ];
     }
 
-    // 2. Private production configuration file outside webroot / project root
-    $overrideFile = getenv('DB_CONFIG_FILE');
-    $prodConfigPath = ($overrideFile !== false && $overrideFile !== '')
-        ? $overrideFile
-        : dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'database.production.php';
+    // 2. Private production configuration file outside public_html
+    $prodConfigPath = resolve_production_db_config_path(__DIR__);
 
     if (is_file($prodConfigPath)) {
         if (!is_readable($prodConfigPath)) {
@@ -82,7 +114,7 @@ function resolve_db_config(): array
         || str_ends_with($httpHostNoPort, '.local');
     $isLocalCli = PHP_SAPI === 'cli'
         && (DIRECTORY_SEPARATOR === '\\' || stripos(__DIR__, 'xampp') !== false)
-        && basename(dirname(__DIR__)) !== 'public_html';
+        && !is_inside_public_html(__DIR__);
 
     $isLocalEnv = $appEnv === 'local'
         || ($appEnv !== 'production' && $appEnv !== 'prod' && ($isLocalHttp || $isLocalCli));
