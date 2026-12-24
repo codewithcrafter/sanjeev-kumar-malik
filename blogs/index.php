@@ -26,7 +26,7 @@ $tagsByBlog = [];
 try {
     $pdo = get_db();
     $categories = get_blog_categories($pdo);
-    $fRow = get_featured_blog($pdo);
+    $fRow = $activeTag === '' ? get_featured_blog($pdo) : null;
     if ($fRow) {
         $fid = (int) $fRow['id'];
         $fWords = max(200, str_word_count(strip_tags((string) ($fRow['content'] ?? $fRow['excerpt'] ?? ''))));
@@ -167,7 +167,7 @@ $pageIntro = $activeTag !== ''
     </div>
   </section>
 
-  <?php if ($featuredPost !== null): ?>
+  <?php if ($featuredPost !== null && $activeTag === ''): ?>
   <section class="section featured-article-section" aria-label="Featured Article">
     <div class="container">
       <article class="featured-article-card" data-category="<?= e($featuredPost['category_slug']) ?>" data-slug="<?= e($featuredPost['slug']) ?>">
