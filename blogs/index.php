@@ -240,16 +240,20 @@ $pageIntro = $activeTag !== ''
       <?php endif; ?>
 
       <?php if (empty($allPosts)): ?>
-        <div style="text-align:center; padding:3.5rem 1.5rem; background:var(--bg-card,#1A2330); border:1px solid var(--border-color); border-radius:var(--radius-lg); margin-bottom:2rem;">
-          <h2 style="font-size:1.35rem; margin-bottom:0.6rem;">No Published Articles Found</h2>
-          <p style="color:var(--text-secondary); max-width:52ch; margin:0 auto 1.5rem;">
-            <?php if ($activeTag !== ''): ?>
-              There are currently no published articles tagged <strong>#<?= e($activeTag) ?></strong>.
-            <?php else: ?>
-              No published articles match your current search or category filter.
-            <?php endif; ?>
+        <div class="blogs-empty-state">
+          <div class="blogs-empty-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <circle cx="11.5" cy="14.5" r="2.5"/>
+              <path d="M13.3 16.3 15.5 18.5"/>
+            </svg>
+          </div>
+          <h2 class="blogs-empty-title">No Articles Found</h2>
+          <p class="blogs-empty-desc">
+            We couldn't find any articles matching your current selection. Explore all articles to discover more insights.
           </p>
-          <a href="/blogs" class="btn-primary">View All Articles →</a>
+          <a href="/blogs" class="blogs-empty-btn">View All Articles</a>
         </div>
       <?php else: ?>
         <?php if (!empty($allPosts)): ?>

@@ -8,6 +8,9 @@
 /logs/*
 !/logs/.gitkeep
 
+# Private production database configuration
+database.production.php
+
 # Temporary files
 *.tmp
 *.bak
